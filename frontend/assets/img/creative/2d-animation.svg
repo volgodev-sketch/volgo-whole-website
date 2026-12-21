@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="2D animation">
+  <rect width="160" height="100" fill="#FAF7F0"/>
+  <path d="M22 68 C 48 22, 92 22, 134 62" fill="none" stroke="#D7CEBC" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="30" cy="64" r="10" fill="#1A1A1A" opacity="0.22"/>
+  <circle cx="58" cy="40" r="11" fill="#1A1A1A" opacity="0.45"/>
+  <circle cx="92" cy="36" r="12" fill="#1A1A1A" opacity="0.72"/>
+  <circle cx="128" cy="58" r="13" fill="#FFC800" stroke="#1A1A1A" stroke-width="2"/>
+  <rect x="16" y="82" width="128" height="6" rx="3" fill="#E8E1D1"/>
+  <rect x="16" y="82" width="84" height="6" rx="3" fill="#FFC800"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="Logo system">
+  <rect width="160" height="100" fill="#FAF7F0"/>
+  <path d="M0 25h160M0 50h160M0 75h160M40 0v100M80 0v100M120 0v100" stroke="#E8E1D1" stroke-width="1"/>
+  <circle cx="80" cy="50" r="24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M62 36 L80 68 L98 36" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="34" r="5" fill="#FFC800"/>
+</svg>

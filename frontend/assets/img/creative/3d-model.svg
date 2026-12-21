@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="3D model Blender">
+  <rect width="160" height="100" fill="#1F242B"/>
+  <path d="M0 72l160-16M0 52l160 16M40 0v100M80 0v100M120 0v100" stroke="#303844" stroke-width="1"/>
+  <polygon points="80,18 118,38 80,58 42,38" fill="#FFC800" fill-opacity="0.85" stroke="#FFF8DC" stroke-width="1.5"/>
+  <polygon points="42,38 80,58 80,86 42,66" fill="#3A4554" stroke="#FFF8DC" stroke-width="1.5"/>
+  <polygon points="118,38 80,58 80,86 118,66" fill="#28313D" stroke="#FFF8DC" stroke-width="1.5"/>
+</svg>

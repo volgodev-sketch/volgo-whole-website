@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="Walkthrough video">
+  <rect width="160" height="100" fill="#EAE3D5"/>
+  <polygon points="0,18 66,34 66,76 0,92" fill="#FAF7F0"/>
+  <polygon points="66,34 160,12 160,90 66,76" fill="#DDD3C0"/>
+  <rect x="86" y="34" width="46" height="30" rx="3" fill="#FFFDF7" stroke="#BFB29B" stroke-width="2"/>
+  <circle cx="80" cy="50" r="18" fill="#1A1A1A" opacity="0.88"/>
+  <polygon points="75,42 90,50 75,58" fill="#FFC800"/>
+</svg>

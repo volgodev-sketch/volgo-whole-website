@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="Brand guide">
+  <rect width="160" height="100" fill="#F6F2E9"/>
+  <rect x="20" y="16" width="58" height="68" rx="4" fill="#FFFFFF" stroke="#E2D9C8"/>
+  <rect x="82" y="16" width="58" height="68" rx="4" fill="#FFFFFF" stroke="#E2D9C8"/>
+  <rect x="30" y="28" width="22" height="22" rx="4" fill="#FFC800"/>
+  <rect x="56" y="28" width="12" height="10" rx="2" fill="#1A1A1A"/>
+  <rect x="56" y="40" width="12" height="10" rx="2" fill="#E5DFD3"/>
+  <rect x="30" y="60" width="38" height="4" rx="2" fill="#1A1A1A"/>
+  <rect x="30" y="68" width="28" height="4" rx="2" fill="#C9C0AF"/>
+  <text x="94" y="48" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#1A1A1A">Aa</text>
+  <rect x="94" y="60" width="34" height="4" rx="2" fill="#C9C0AF"/>
+  <rect x="94" y="68" width="24" height="4" rx="2" fill="#E5DFD3"/>
+</svg>
