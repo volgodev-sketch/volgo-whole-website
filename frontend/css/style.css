@@ -1804,3 +1804,70 @@ html, body { overflow-x: clip; max-width: 100%; }
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   Hero team rotator: cycles Hospitality, Operations, Farming,
+   and Graphic Designers inside the open mountain space next
+   to the .sc-office scene.
+   ========================================================= */
+.sc-team-rotator {
+  position: absolute;
+  left: clamp(290px, 28vw, 410px);
+  bottom: 24px;
+  z-index: 4;
+  width: clamp(190px, 16vw, 245px);
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.24);
+}
+.sc-team-rotator a {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-decoration: none;
+  color: #111;
+  opacity: 0;
+  animation: teamRotate 16s infinite;
+  animation-delay: calc(var(--t) * 4s);
+}
+.sc-team-rotator img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sc-team-rotator span {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  font: 700 0.72rem/1 var(--font);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+@keyframes teamRotate {
+  0% { opacity: 0; transform: scale(1.03); pointer-events: none; }
+  4%, 24% { opacity: 1; transform: scale(1); pointer-events: auto; }
+  28%, 100% { opacity: 0; transform: scale(0.99); pointer-events: none; }
+}
+@media (max-width: 900px) {
+  .sc-team-rotator {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-team-rotator a { animation: none; }
+  .sc-team-rotator a:first-child { opacity: 1; pointer-events: auto; }
+}
