@@ -1431,108 +1431,72 @@ html, body { overflow-x: clip; max-width: 100%; }
 }
 
 /* =========================================================
-   VolGO Stays floating flash card (upper-right, glossy)
-   Slides in, stays visible, then smoothly disappears.
-   Pauses on hover so clicking redirects to volgo-stays.com
+   VolGO compact glossy flash pills (upper-right)
+   Sized like partner pills; come in, stay visible, then disappear.
+   Hover pauses so clicking redirects straight to the site.
    ========================================================= */
-.flash-card {
+.flash-stack {
   position: fixed;
-  top: 86px;
+  top: 84px;
   right: 20px;
   z-index: 900;
-  width: min(230px, calc(100vw - 32px));
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.22));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+.flash-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.24));
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    0 18px 40px -12px rgba(0, 0, 0, 0.22);
-  border-radius: 14px;
-  overflow: hidden;
-  animation: flashCycle 7s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    0 12px 30px -10px rgba(0, 0, 0, 0.2);
+  color: #111;
+  text-decoration: none;
+  font: 700 0.92rem/1 var(--font);
+  white-space: nowrap;
+  animation: flashPillCycle 7s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.flash-card:hover {
+.flash-pill--2 {
+  animation-delay: 0.75s;
+}
+.flash-pill:hover {
   animation-play-state: paused;
   transform: translateY(-2px);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    0 22px 46px -12px rgba(0, 0, 0, 0.28);
+    inset 0 1px 1px rgba(255, 255, 255, 0.98),
+    0 16px 36px -10px rgba(0, 0, 0, 0.26);
 }
-.flash-card[hidden] { display: none; }
-.flash-card-link {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-}
-.flash-card-img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-  opacity: 0.95;
-}
-.flash-card-body {
-  padding: 9px 11px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.flash-card-text {
-  display: grid;
-  gap: 1px;
-  min-width: 0;
-}
-.flash-card-text small {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8f6d00;
-}
-.flash-card-text strong {
-  font-size: 0.78rem;
-  color: #111;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.flash-card-cta {
-  flex: none;
-  background: rgba(255, 200, 0, 0.92);
-  color: #111;
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 4px 9px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.flash-card-close {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  z-index: 2;
-  width: 22px;
-  height: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  background: rgba(17, 17, 17, 0.52);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  font-size: 13px;
-  line-height: 1;
-  cursor: pointer;
+.flash-pill-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   display: grid;
   place-items: center;
+  font: 800 0.85rem/1 var(--font);
+  flex: none;
 }
-.flash-card-close:hover { background: rgba(17, 17, 17, 0.85); }
-@keyframes flashCycle {
-  0% { opacity: 0; transform: translateY(-16px) scale(0.95); pointer-events: none; }
+.flash-pill-ic--stays {
+  background: #FFC800;
+  color: #111;
+}
+.flash-pill-ic--student {
+  background: #111;
+  color: #FFC800;
+}
+@keyframes flashPillCycle {
+  0% { opacity: 0; transform: translateY(-12px) scale(0.95); pointer-events: none; }
   12%, 82% { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-  100% { opacity: 0; transform: translateY(-12px) scale(0.96); pointer-events: none; visibility: hidden; }
+  100% { opacity: 0; transform: translateY(-10px) scale(0.96); pointer-events: none; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flash-card { animation: none; }
+  .flash-pill { animation: none; }
 }
