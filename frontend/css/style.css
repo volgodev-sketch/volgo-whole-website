@@ -1747,14 +1747,15 @@ html, body { overflow-x: clip; max-width: 100%; }
    Hero separate team character cards (Hospitality, Operations,
    Farming, Graphic Designers) in a responsive glassy grid.
    ========================================================= */
+.sc-teams-section {
+  padding: 28px 0 12px;
+}
 .sc-teams {
   position: relative;
   z-index: 6;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  margin-top: 24px;
-  padding-bottom: 44px;
 }
 .sc-team-card {
   display: flex;
