@@ -1944,3 +1944,13 @@ html, body { overflow-x: clip; max-width: 100%; }
   color: #111;
   box-shadow: 0 6px 16px -6px rgba(255, 200, 0, 0.7);
 }
+
+/* On mobile, hide the 20-card grid until the user taps a category tab */
+@media (max-width: 768px) {
+  .teams-grid {
+    display: none;
+  }
+  .teams-grid.is-open {
+    display: grid;
+  }
+}

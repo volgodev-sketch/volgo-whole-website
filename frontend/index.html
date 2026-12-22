@@ -431,12 +431,14 @@
         </div>
         <script>
         (function(){
+          var grid = document.querySelector('.teams-grid');
           var btns = document.querySelectorAll('.team-filter');
           var cards = document.querySelectorAll('.teams-grid .team-ui');
           btns.forEach(function(btn){
             btn.addEventListener('click', function(){
               var f = btn.dataset.filter;
               btns.forEach(function(b){ b.classList.toggle('is-active', b === btn); });
+              if (grid) grid.classList.add('is-open');
               cards.forEach(function(c){
                 var cats = (c.dataset.cat || '').split(/\s+/);
                 c.style.display = (f === 'all' || cats.indexOf(f) !== -1) ? '' : 'none';
