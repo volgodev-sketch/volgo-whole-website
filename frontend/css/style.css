@@ -1501,19 +1501,25 @@ html, body { overflow-x: clip; max-width: 100%; }
   white-space: nowrap;
 }
 @media (max-width: 900px) {
-  .hero--home .vtree {
-    margin-bottom: 0 !important;
+  .hero--home .hero-copy {
+    order: 1;
   }
   .hero-live-cards {
+    order: 2;
     position: relative;
     top: auto;
+    right: auto;
     left: auto;
     bottom: auto;
     transform: none;
     justify-content: center;
     width: fit-content;
     max-width: calc(100% - 24px);
-    margin: 16px auto 24px;
+    margin: 16px auto 12px;
     padding: 10px;
+  }
+  .hero--home .vtree {
+    order: 3;
+    margin-bottom: calc(-1 * clamp(90px, 12vw, 130px)) !important;
   }
 }
