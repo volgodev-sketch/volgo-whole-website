@@ -1490,11 +1490,15 @@ html, body { overflow-x: clip; max-width: 100%; }
   white-space: nowrap;
 }
 @media (max-width: 900px) {
+  .hero--home .vtree {
+    margin-bottom: 0 !important;
+  }
   .hero-live-cards {
     position: relative;
     left: auto;
     bottom: auto;
     justify-content: center;
-    padding: 0 16px 24px;
+    padding: 20px 16px 24px;
+    margin-top: 12px;
   }
 }
