@@ -1436,8 +1436,9 @@ html, body { overflow-x: clip; max-width: 100%; }
    ========================================================= */
 .hero-live-cards {
   position: absolute;
-  left: clamp(24px, 7vw, 110px);
-  bottom: 16px;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 6;
   display: flex;
   gap: 10px;
@@ -1504,8 +1505,10 @@ html, body { overflow-x: clip; max-width: 100%; }
   }
   .hero-live-cards {
     position: relative;
+    top: auto;
     left: auto;
     bottom: auto;
+    transform: none;
     justify-content: center;
     width: fit-content;
     max-width: calc(100% - 24px);
