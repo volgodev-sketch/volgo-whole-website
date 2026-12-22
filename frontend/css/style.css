@@ -1958,7 +1958,8 @@ html, body { overflow-x: clip; max-width: 100%; }
 /* Mobile: ensure the VolGO Students plane always flies ABOVE the Team reviewing box */
 @media (max-width: 900px) {
   .sc-plane {
-    bottom: 535px !important;
+    top: auto !important;
+    bottom: 495px !important;
     z-index: 5;
   }
   .sc-office {
