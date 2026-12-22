@@ -1429,3 +1429,97 @@ html, body { overflow-x: clip; max-width: 100%; }
   .vt-tag:nth-child(2), .vt-tag:nth-child(4) { left: max(var(--x), 25%); }
   .vt-tag:nth-child(3), .vt-tag:nth-child(5) { left: min(var(--x), 75%); }
 }
+
+/* =========================================================
+   VolGO Stays floating flash card (bottom-right)
+   Slides in smoothly; clicking redirects to volgo-stays.com
+   ========================================================= */
+.flash-card {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+  width: min(320px, calc(100vw - 32px));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1.5px solid rgba(255, 200, 0, 0.55);
+  border-radius: 16px;
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  animation: flashIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.flash-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 56px -12px rgba(0, 0, 0, 0.28);
+}
+.flash-card[hidden] { display: none; }
+.flash-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.flash-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.flash-card-body {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.flash-card-text {
+  display: grid;
+  gap: 2px;
+}
+.flash-card-text small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b48a00;
+}
+.flash-card-text strong {
+  font-size: 0.95rem;
+  color: #111;
+}
+.flash-card-cta {
+  flex: none;
+  background: #FFC800;
+  color: #111;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.flash-card-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.72);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.flash-card-close:hover { background: #111; }
+@keyframes flashIn {
+  from { opacity: 0; transform: translateY(28px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flash-card { animation: none; }
+}
