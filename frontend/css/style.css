@@ -1954,3 +1954,14 @@ html, body { overflow-x: clip; max-width: 100%; }
     display: grid;
   }
 }
+
+/* Mobile: ensure the VolGO Students plane always flies ABOVE the Team reviewing box */
+@media (max-width: 900px) {
+  .sc-plane {
+    bottom: 535px !important;
+    z-index: 5;
+  }
+  .sc-office {
+    z-index: 3;
+  }
+}
