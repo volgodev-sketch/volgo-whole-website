@@ -1492,6 +1492,31 @@ html, body { overflow-x: clip; max-width: 100%; }
 
 .sc-car { position: absolute; bottom: 6px; left: 0; width: clamp(110px, 10vw, 160px); animation: scCar 18s ease-in-out infinite; will-change: transform; }
 .sc-car > img { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.3)); }
+.sc-wheel {
+  position: absolute;
+  bottom: 6%;
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(30, 30, 34, 0.65);
+  background:
+    radial-gradient(circle, rgba(255, 200, 0, 0.85) 0 18%, rgba(45, 45, 50, 0.85) 19% 38%, transparent 39%),
+    repeating-conic-gradient(from 0deg, rgba(220, 220, 225, 0.55) 0deg 18deg, transparent 18deg 72deg);
+  pointer-events: none;
+  animation: scWheelSpin 18s ease-in-out infinite;
+  will-change: transform;
+}
+.sc-wheel--r { left: 16.5%; }
+.sc-wheel--f { left: 69.5%; }
+@keyframes scWheelSpin {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(1080deg); }
+  60% { transform: rotate(1080deg); }
+  100% { transform: rotate(2160deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-wheel { animation: none; }
+}
 .sc-car::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -2px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, 0.25); filter: blur(4px); z-index: -1; }
 @keyframes scCar {
   0% { transform: translateX(-20vw); }
