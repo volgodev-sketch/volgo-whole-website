@@ -140,8 +140,47 @@
         </div>
         <div class="ui-card reveal reveal-right" style="--delay:.25s" aria-hidden="true">
           <div class="ui-head"><span class="ui-title">Your stay, getting ready</span><span class="ui-sub">volgo-stays.com</span></div>
-          <div class="stay-scene" style="position:relative;overflow:hidden;border-radius:14px;margin-bottom:14px;background:#faf7f0;">
-          <img src="/assets/img/travel-room-hero.jpg" alt="A friendly guest stepping into a sunlit boutique hotel room with a mustard-yellow suitcase" style="width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:14px;">
+          <div class="stay-scene">
+          <svg class="stay-svg" viewBox="0 0 520 330" role="img" aria-label="A hotel room getting ready for a guest">
+            <defs><clipPath id="win-clip"><rect x="40" y="34" width="150" height="104" rx="8"/></clipPath></defs>
+            <!-- window with sky and a plane -->
+            <rect class="st-sky" x="40" y="34" width="150" height="104" rx="8"/>
+            <g clip-path="url(#win-clip)">
+              <circle class="st-sun" cx="160" cy="62" r="14"/>
+              <path class="st-trail" d="M-20 118 C 40 100, 90 84, 220 54"/>
+              <g class="st-plane"><path d="M0 0 l18 -4 l8 -10 l5 1 l-5 11 l12 -2 l4 -5 l4 1 l-3 7 l-35 7 z"/></g>
+            </g>
+            <rect class="st-line" x="40" y="34" width="150" height="104" rx="8"/>
+            <path class="st-line" d="M115 34 V138 M40 86 H190"/>
+            <!-- wall art -->
+            <rect class="st-line st-frame" x="300" y="46" width="70" height="50" rx="4"/>
+            <path class="st-line st-frame" d="M306 88 l18 -18 l14 12 l10 -8 l16 14"/>
+            <!-- floor -->
+            <path class="st-line" d="M20 292 H500"/>
+            <!-- lamp + bedside table -->
+            <circle class="st-glow" cx="452" cy="176" r="46"/>
+            <path class="st-line" d="M436 176 h32 l-6 -26 h-20 z"/>
+            <path class="st-line" d="M452 176 v34"/>
+            <rect class="st-line st-fill" x="420" y="210" width="64" height="82" rx="6"/>
+            <path class="st-line" d="M420 250 H484 M446 230 h12 M446 270 h12"/>
+            <!-- bed -->
+            <rect class="st-line st-fill" x="196" y="118" width="210" height="112" rx="16"/>
+            <path class="st-line st-tuft" d="M220 140 h162 M220 162 h162"/>
+            <rect class="st-line st-fill" x="184" y="222" width="234" height="44" rx="10"/>
+            <path class="st-line" d="M194 266 v26 M408 266 v26"/>
+            <rect class="st-pillow st-pillow--a st-line st-fill" x="206" y="190" width="88" height="36" rx="14"/>
+            <rect class="st-pillow st-pillow--b st-line st-fill" x="308" y="190" width="88" height="36" rx="14"/>
+            <g class="st-blanket">
+              <rect class="st-line st-blanket-fill" x="250" y="216" width="168" height="54" rx="8"/>
+              <path class="st-line" d="M262 216 v54"/>
+            </g>
+            <!-- suitcase -->
+            <g class="st-case">
+              <rect class="st-line st-case-fill" x="66" y="214" width="58" height="70" rx="8"/>
+              <path class="st-line" d="M84 214 v-14 h22 v14 M80 230 v40 M110 230 v40"/>
+              <circle class="st-line st-fill" cx="78" cy="288" r="5"/><circle class="st-line st-fill" cx="112" cy="288" r="5"/>
+            </g>
+          </svg>
           <!-- room key that slides in, and a ringing front-desk bell -->
           <div class="st-key"><span class="st-key-chip" aria-hidden="true"></span><span><b>Room 204</b><small>Ready for check-in</small></span><span class="st-check" aria-hidden="true">✓</span></div>
           <div class="st-bell" aria-hidden="true"><span class="st-ring"></span><span class="st-ring st-ring--2"></span>

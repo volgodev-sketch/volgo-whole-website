@@ -422,15 +422,6 @@ input[type="file"]::file-selector-button { background: var(--bg-alt); color: var
   .grid-5 { grid-template-columns: repeat(2, 1fr); }
   .grid-5 > *, .grid-5 > :nth-child(-n+2) { grid-column: auto; }
 }
-@media (min-width: 901px) {
-  .hero--home .hero-grid {
-    position: static;
-  }
-  .hero-live-cards {
-    top: 16px;
-    right: 16px;
-  }
-}
 @media (max-width: 900px) {
   .menu-toggle { display: inline-flex; flex-direction: column; gap: 4px; padding: 11px 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
   .menu-toggle span { width: 18px; height: 2px; background: var(--ink); transition: transform 0.3s, opacity 0.3s; }
@@ -593,15 +584,6 @@ input[type="file"]::file-selector-button { background: var(--bg-alt); color: var
 @keyframes photoIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 @keyframes kenBurns { from { transform: scale(1.12); } to { transform: scale(1); } }
 @keyframes chipUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (min-width: 901px) {
-  .hero--home .hero-grid {
-    position: static;
-  }
-  .hero-live-cards {
-    top: 16px;
-    right: 16px;
-  }
-}
 @media (max-width: 900px) { .aud-photo { order: -1; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -657,15 +639,6 @@ input[type="file"]::file-selector-button { background: var(--bg-alt); color: var
 }
 @keyframes bokehFloat { 0%, 100% { transform: translateY(0); opacity: 0.7; } 50% { transform: translateY(-14px); opacity: 1; } }
 
-@media (min-width: 901px) {
-  .hero--home .hero-grid {
-    position: static;
-  }
-  .hero-live-cards {
-    top: 16px;
-    right: 16px;
-  }
-}
 @media (max-width: 900px) { .nature-sun { left: 50%; top: 62%; } .nature-rays { left: 50%; top: 62%; } }
 @media (prefers-reduced-motion: reduce) { .nature * { animation: none !important; } .drift { display: none; } }
 
@@ -922,15 +895,6 @@ input[type="file"]::file-selector-button { background: var(--bg-alt); color: var
 @keyframes vsZoom { from { opacity: 0; transform: scale(0.85) rotate(-20deg); } to { opacity: 1; transform: none; } }
 @keyframes vsSpin { to { transform: rotate(360deg); } }
 
-@media (min-width: 901px) {
-  .hero--home .hero-grid {
-    position: static;
-  }
-  .hero-live-cards {
-    top: 16px;
-    right: 16px;
-  }
-}
 @media (max-width: 900px) {
   .vs { grid-template-columns: 1fr; }
   .vs-list { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: 4px; }
@@ -1278,15 +1242,6 @@ html, body { background: linear-gradient(180deg, #ffffff 0%, #fffdf8 40%, #fdf9e
 .partner span { position: relative; z-index: 3; font-weight: 800; font-size: clamp(15px, 1.4vw, 19px); letter-spacing: -0.02em; color: #000; }
 .partner:hover { --glass-bg: rgba(255, 255, 255, 0.8); box-shadow: inset 0 1px 0 #fff, 0 0 0 2px rgba(255, 200, 0, 0.55), 0 20px 40px -22px rgba(40, 30, 0, 0.4); }
 @keyframes partnerFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@media (min-width: 901px) {
-  .hero--home .hero-grid {
-    position: static;
-  }
-  .hero-live-cards {
-    top: 16px;
-    right: 16px;
-  }
-}
 @media (max-width: 900px) { .partner-row { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 480px) { .partner-row { grid-template-columns: repeat(2, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .partner, .hero-copy::after, .vt-sign::after, .hero-panel::after, .partner::after { animation: none; } }
@@ -1462,15 +1417,6 @@ html, body { background: linear-gradient(180deg, #ffffff 0%, #fffdf8 40%, #fdf9e
    2. Nothing may ever scroll the page sideways.
    ========================================================= */
 html, body { overflow-x: clip; max-width: 100%; }
-@media (min-width: 901px) {
-  .hero--home .hero-grid {
-    position: static;
-  }
-  .hero-live-cards {
-    top: 16px;
-    right: 16px;
-  }
-}
 @media (max-width: 900px) {
   .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
   .menu { visibility: hidden; height: calc(100dvh - 68px); top: 68px; z-index: 200;
@@ -1485,104 +1431,314 @@ html, body { overflow-x: clip; max-width: 100%; }
 }
 
 /* =========================================================
-   VolGO live site cards fixed inside the home hero strip
-   Fits cleanly in the grass & mountains band; clicking redirects.
+   HOME HERO: person on the grass browsing VolGO websites.
+   Three versions of one real photo (VolGO Stays, VolGO
+   Students, VolGO Group on the laptop) cross-fade every 4s,
+   so the screen looks like it changes. A small glass label
+   above shows which site is on screen.
    ========================================================= */
-.hero-live-cards {
-  position: absolute;
-  top: 16px;
-  right: 20px;
-  left: auto;
-  transform: none;
-  z-index: 6;
-  display: flex;
-  gap: 10px;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  padding: 10px;
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.2));
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    0 18px 40px -12px rgba(0, 0, 0, 0.22);
+.viewer { position: absolute; left: clamp(4px, 3vw, 48px); bottom: 2px; width: clamp(170px, 21vw, 320px); aspect-ratio: 768 / 630; z-index: 1; pointer-events: none; }
+.viewer-shot { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
+  animation: viewerSwap 12s infinite; animation-delay: calc(var(--n) * 4s); filter: drop-shadow(0 10px 14px rgba(30, 40, 10, 0.25)); }
+.viewer-shot:first-child { opacity: 1; }
+@keyframes viewerSwap { 0% { opacity: 0; } 4%, 33% { opacity: 1; } 37%, 100% { opacity: 0; } }
+.viewer-label { position: absolute; left: 62%; top: 4%; transform: translateX(-50%); display: grid; padding: 5px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.35); white-space: nowrap; }
+.viewer-label b { grid-area: 1 / 1; font: 700 0.72rem/1.2 var(--font); color: #000; opacity: 0; text-align: center;
+  animation: viewerSwap 12s infinite; animation-delay: calc(var(--n) * 4s); }
+.viewer-label b::before { content: "● "; color: #ffc800; }
+@media (max-width: 620px) { .viewer { width: 150px; left: 0; } .viewer-label { display: none; } }
+@media (prefers-reduced-motion: reduce) { .viewer-shot, .viewer-label b { animation: none; } .viewer-shot:not(:first-child) { display: none; } .viewer-label b:first-child { opacity: 1; } }
+/* viewer v2: sits in the open grass between the text panel and the tree,
+   in front of the flowers; first photo stays solid underneath so the
+   person never fades, only the screen changes */
+.viewer { left: 40%; bottom: 4px; width: clamp(150px, 14vw, 210px); z-index: 2; }
+.viewer-shot { filter: none; }
+.viewer-shot:first-child { animation: none; opacity: 1; }
+@media (max-width: 900px) { .viewer { left: auto; right: 4%; width: 150px; } }
+.viewer { left: 44%; width: clamp(170px, 16vw, 240px); }
+.viewer-label { left: 96%; top: 6%; }
+
+/* =========================================================
+   HOME HERO LIVING SCENE (Dec 22). Real photo cut-outs.
+   The single laptop person is replaced by:
+   - .sc-plane  : plane crossing the sky above the tree, right to
+                  left, with a glass porthole tag (VolGO Students);
+   - .sc-car    : VolGO Rides car driving along the grass, it stops
+                  under the tree for a moment, then drives off;
+   - .sc-office : small glass photo card, team discussing our
+                  websites; the screen changes every 4s.
+   ========================================================= */
+.viewer { display: none; }
+.hero--home { position: relative; }
+.hero-scene { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+
+.sc-plane { position: absolute; top: clamp(10px, 3vw, 40px); left: 0; display: flex; align-items: center; gap: 10px;
+  animation: scPlane 22s linear infinite; will-change: transform; }
+.sc-plane > img { width: clamp(150px, 15vw, 240px); height: auto; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.12)); }
+@keyframes scPlane {
+  0% { transform: translate(105vw, 30px); }
+  100% { transform: translate(-60vw, -10px); } }
+
+.sc-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: inset 0 1px 0 #fff, 0 10px 24px -12px rgba(0, 0, 0, 0.35); }
+.sc-tag b { display: block; font: 700 0.78rem/1.15 var(--font); color: #000; }
+.sc-tag small { display: block; font-size: 0.7rem; color: #000; }
+.sc-tag--plane img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 3px solid #e9eef3; box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.sc-tag--car { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); padding: 6px 12px; text-align: center; }
+.sc-tag--car::before { content: "●"; color: #ffc800; margin-right: 2px; }
+
+.sc-car { position: absolute; bottom: 6px; left: 0; width: clamp(110px, 10vw, 160px); animation: scCar 18s ease-in-out infinite; will-change: transform; }
+.sc-car > img { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.3)); }
+.sc-car::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -2px; height: 8px; border-radius: 50%; background: rgba(0, 0, 0, 0.25); filter: blur(4px); z-index: -1; }
+@keyframes scCar {
+  0% { transform: translateX(-20vw); }
+  35% { transform: translateX(62vw); }
+  60% { transform: translateX(62vw); }
+  100% { transform: translateX(110vw); } }
+
+.sc-office { position: absolute; margin: 0; left: 41%; bottom: clamp(50px, 5vw, 70px); width: clamp(160px, 15vw, 230px); aspect-ratio: 840 / 600;
+  border-radius: 16px; overflow: hidden; border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45); animation: scOfficeIn 0.8s var(--ease) 1.4s both; }
+.sc-office-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: viewerSwap 12s infinite; animation-delay: calc(var(--n) * 4s); }
+.sc-office-shot:first-child { opacity: 1; animation: none; }
+.sc-office figcaption { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.sc-office-label { display: grid; flex: 1; min-width: 0; }
+.sc-office-label b { grid-area: 1 / 1; font: 700 0.66rem/1.2 var(--font); color: #000; opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  animation: viewerSwap 12s infinite; animation-delay: calc(var(--n) * 4s); }
+@keyframes scOfficeIn { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .sc-office { left: auto; right: 4%; bottom: 46%; width: 150px; }
+  .sc-car { width: 100px; }
+  .sc-plane > img { width: 130px; }
+  @keyframes scCar { 0% { transform: translateX(-30vw); } 35% { transform: translateX(40vw); } 60% { transform: translateX(40vw); } 100% { transform: translateX(120vw); } }
 }
-.hero-live-card {
-  display: flex;
-  flex-direction: column;
-  width: clamp(138px, 12.5vw, 172px);
-  border-radius: 12px;
-  overflow: hidden;
-  text-decoration: none;
-  color: #111;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    0 12px 24px -10px rgba(0, 0, 0, 0.25);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+@media (prefers-reduced-motion: reduce) {
+  .sc-plane { animation: none; transform: translate(55vw, 10px); }
+  .sc-car { animation: none; transform: translateX(55vw); }
+  .sc-office-shot, .sc-office-label b { animation: none; } .sc-office-label b:first-child { opacity: 1; }
 }
-.hero-live-card:hover {
-  transform: translateY(-4px);
-  border-color: #FFC800;
-  box-shadow: 0 20px 38px -10px rgba(0, 0, 0, 0.32);
+/* scene v2: plane only crosses the sky above the tree; office card sits
+   under the text panel, over the flowers; phones keep it simple */
+@keyframes scPlane {
+  0% { transform: translate(100vw, 26px); opacity: 0; }
+  6% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translate(42vw, -6px); opacity: 0; } }
+.sc-office { left: 9%; bottom: 26px; width: clamp(160px, 14vw, 210px); }
+@media (max-width: 900px) {
+  .sc-office, .sc-tag--plane { display: none; }
+  @keyframes scPlane { 0% { transform: translate(100vw, 0); } 100% { transform: translate(-40vw, -10px); } }
+  .sc-plane { top: auto; bottom: 330px; }
+  .sc-tag--car { display: none; }
 }
-.hero-live-card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
-.hero-live-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 6px 8px;
-  font: 700 0.7rem/1 var(--font);
-}
-.hero-live-meta small {
-  font-size: 0.62rem;
-  font-weight: 700;
-  background: #FFC800;
-  color: #111;
-  padding: 2px 7px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-@media (min-width: 901px) {
-  .hero--home .hero-grid {
-    position: static;
-  }
-  .hero-live-cards {
-    top: 16px;
-    right: 16px;
-  }
+.sc-office { bottom: 12px; width: clamp(150px, 13vw, 200px); }
+
+/* =========================================================
+   HERO SCENE ON PHONES (Dec 22). Layout from top to bottom:
+   text panel, then a clear strip with the office card (left)
+   and the plane tag, then the tree. The car stops at the
+   left of the tree so it never hides the VolGO sign.
+   ========================================================= */
+@media (max-width: 900px) {
+  .hero--home .vtree { margin-top: 190px; }
+  .sc-office { display: block; left: 16px; right: auto; bottom: auto; top: auto; width: 46%; max-width: 230px; }
+  .sc-tag--plane { display: inline-flex; }
+  .sc-tag--plane small { display: none; }
+  .sc-tag--car { display: none; }
+  .sc-plane > img { width: 120px; }
 }
 @media (max-width: 900px) {
-  .hero--home .hero-copy {
-    order: 1;
-  }
-  .hero-live-cards {
-    order: 2;
-    position: relative;
-    top: auto;
-    right: auto;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    justify-content: center;
-    width: fit-content;
-    max-width: calc(100% - 24px);
-    margin: 16px auto 12px;
-    padding: 10px;
-  }
-  .hero--home .vtree {
-    order: 3;
-    margin-bottom: calc(-1 * clamp(90px, 12vw, 130px)) !important;
-  }
+  /* positions measured from the hero bottom: tree block is ~360px tall on phones */
+  .sc-office { bottom: 385px; }
+  .sc-plane { top: auto; bottom: 470px; animation-name: scPlaneM; }
+  .sc-car { width: 104px; animation-name: scCarM; }
+  @keyframes scPlaneM { 0% { transform: translate(100vw, 0); } 100% { transform: translate(-70vw, -20px); } }
+  @keyframes scCarM { 0% { transform: translateX(-30vw); } 30% { transform: translateX(3vw); } 62% { transform: translateX(3vw); } 100% { transform: translateX(115vw); } }
+}
+@media (max-width: 900px) {
+  .hero--home .vtree { margin-top: 150px; }
+  .sc-office { bottom: 322px; }
+  .sc-plane { bottom: 410px; }
+}
+/* tablets: the tree is taller here (~520px), so lift the strip */
+@media (min-width: 621px) and (max-width: 900px) {
+  .hero--home .vtree { margin-top: 200px; }
+  .sc-office { bottom: 540px; width: 230px; }
+  .sc-plane { bottom: 640px; }
+  .sc-plane > img { width: 150px; }
+  .sc-tag--plane small { display: block; }
+}
+
+/* =========================================================
+   HERO SCENE, PHONES + TABLETS v2 (Dec 22): no more fixed
+   offsets. The office card and the plane live in the page
+   flow (.sc-flow) between the text panel and the tree, so
+   they can't land on the tree at any screen size.
+   ========================================================= */
+.sc-flow { display: none; }
+@media (max-width: 900px) {
+  .hero--home .vtree { margin-top: 0; }
+  .hero-scene .sc-office, .hero-scene .sc-plane { display: none !important; }
+  .sc-flow { display: block; position: relative; height: auto; padding: 4px 0 56px; overflow: hidden; margin-inline: -24px; padding-inline: 24px; }
+  .sc-office--flow { position: relative; left: auto; right: auto; bottom: auto; top: auto; display: block;
+    width: min(340px, 82%); margin: 0 auto; animation: none; }
+  .sc-plane--flow { display: flex; position: absolute; left: 0; bottom: 6px; top: auto; animation: scPlaneFlow 16s linear infinite; }
+  .sc-plane--flow > img { width: 120px; }
+  .sc-plane--flow .sc-tag--plane { display: inline-flex; }
+  .sc-plane--flow .sc-tag--plane small { display: none; }
+  @keyframes scPlaneFlow { 0% { transform: translateX(100vw); } 100% { transform: translateX(-80vw); } }
+}
+@media (prefers-reduced-motion: reduce) { .sc-plane--flow { animation: none; transform: translateX(30vw); } }
+/* desktop: the car pauses left of the tree trunk, clear of the VolGO sign */
+@media (min-width: 901px) {
+  @keyframes scCar { 0% { transform: translateX(-20vw); } 35% { transform: translateX(46vw); } 60% { transform: translateX(46vw); } 100% { transform: translateX(110vw); } }
+}
+/* small laptops (901-1200px): smaller office card, tree pills kept on screen */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero-scene .sc-office { width: 128px; bottom: 8px; left: 3%; }
+  .hero-scene .sc-office figcaption { display: none; }
+  .vt-tag:nth-child(3), .vt-tag:nth-child(5) { left: min(var(--x), 72%); }
+}
+@media (min-width: 901px) and (max-width: 1200px) { .vt-tag:nth-child(3), .vt-tag:nth-child(5) { left: min(var(--x), 66%); } }
+
+/* =========================================================
+   OFFICE WITHOUT A CARD (Dec 22): the team, desk and monitor
+   are cut out of the photo and stand right in the scene on
+   the grass. A tuft of grass in front hides the cut edge.
+   The small glass label floats above the monitor.
+   ========================================================= */
+.sc-office { aspect-ratio: 720 / 378; border: 0; border-radius: 0; overflow: visible; box-shadow: none; background: none; }
+.hero-scene .sc-office { left: 7%; bottom: 0; width: clamp(200px, 18vw, 270px); }
+.sc-office-shot { object-fit: contain; filter: drop-shadow(0 10px 12px rgba(30, 40, 10, 0.18)); }
+.sc-office::after { content: ""; position: absolute; left: -6%; right: -6%; bottom: -4px; height: 26%; pointer-events: none;
+  background: url("/assets/img/grass.svg") bottom / auto 100% repeat-x; }
+.sc-office figcaption { left: 50%; right: auto; bottom: auto; top: -14px; transform: translateX(-50%); width: max-content; max-width: 110%;
+  padding: 4px 10px; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.9); }
+.sc-office-label b { font-size: 0.68rem; }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero-scene .sc-office { width: 180px; left: 2%; }
+  .hero-scene .sc-office figcaption { display: none; }
+}
+@media (max-width: 900px) {
+  .sc-office--flow { width: min(300px, 80%); margin-top: 18px; }
+  .sc-office--flow::after { display: none; }
+  .sc-flow { padding-bottom: 50px; }
+}
+@media (max-width: 900px) {
+  .sc-office--flow::after { display: block; height: 22%; bottom: -6px; }
+}
+
+/* =========================================================
+   OFFICE POD (Dec 22, "not on the grass, it must look like an
+   office"): the cut-out team sits in its own little office:
+   a frosted glass office wall with aluminium frame behind
+   them, a light office floor under the desk, a soft shadow.
+   No card, no grass.
+   ========================================================= */
+.sc-office { isolation: isolate; }
+.hero-scene .sc-office { bottom: 18px; }
+.sc-office::before { content: ""; position: absolute; z-index: -1; left: -5%; right: -5%; top: -10%; bottom: 8%; border-radius: 6px 6px 0 0;
+  background:
+    linear-gradient(90deg, transparent 32.6%, rgba(190, 192, 198, 0.95) 32.6% 33.4%, transparent 33.4% 66.6%, rgba(190, 192, 198, 0.95) 66.6% 67.4%, transparent 67.4%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(240, 242, 245, 0.6));
+  -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%);
+  border: 3px solid #c9cbd1; border-bottom: 0; box-shadow: inset 0 1px 0 #fff, 0 16px 30px -18px rgba(0, 0, 0, 0.35); }
+.sc-office::after { content: ""; display: block; position: absolute; z-index: -1; left: -9%; right: -9%; bottom: -6px; top: auto; height: 20%;
+  background: linear-gradient(180deg, #ecebe7 0%, #d9d6cf 100%); border-radius: 4px 4px 10px 10px;
+  box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.35), inset 0 1px 0 #fff; }
+@media (max-width: 900px) { .sc-office--flow::after { display: block; height: 20%; bottom: -6px; } }
+@media (min-width: 1201px) { .hero-scene .sc-office { width: clamp(190px, 15vw, 235px); bottom: 12px; } }
+
+/* =========================================================
+   COMPACT HERO TEXT (Dec 22, "why this much high?"). Smaller
+   headline and text, tighter glass panel, on every hero.
+   ========================================================= */
+.hero h1 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); line-height: 1.1; max-width: 18ch; margin-bottom: 0.35em; }
+.hero .lead { font-size: clamp(0.95rem, 1.1vw, 1.05rem); line-height: 1.6; margin-top: 10px; max-width: 480px; }
+.hero-copy { padding: clamp(18px, 2.2vw, 28px); max-width: 520px; }
+.hero-copy .eyebrow { margin-bottom: 10px; }
+.hero-copy .btn-row { margin-top: 18px; }
+.hero-copy .btn { padding: 10px 18px; font-size: 0.92rem; }
+@media (max-width: 620px) { .hero h1 { font-size: 1.85rem; } }
+/* bigger office pod (the text panel is smaller now, so there's room) */
+@media (min-width: 1201px) { .hero-scene .sc-office { width: clamp(280px, 24vw, 360px); left: 5%; bottom: 14px; } }
+@media (min-width: 901px) and (max-width: 1200px) { .hero-scene .sc-office { width: 250px; left: 2%; } .hero-scene .sc-office figcaption { display: flex; } }
+@media (max-width: 900px) { .sc-office--flow { width: min(380px, 92%); } }
+/* lift the home text panel so the bigger office pod sits under it, not on it */
+@media (min-width: 901px) {
+  .hero--home .hero-copy { margin-bottom: clamp(190px, 17vw, 250px); }
+  .hero-scene .sc-office { bottom: 10px; }
+}
+
+/* =========================================================
+   OFFICE POD v3 (Dec 22, "bigger, add many laptops/screens").
+   Taller glass wall with two wall-mounted displays above the
+   team, and two laptops on the desk. Every screen cycles
+   through our sites (volgo-stays.com, VolGO Students, VolGO
+   Group), each starting at a different one.
+   ========================================================= */
+@media (min-width: 1201px) { .hero-scene .sc-office { width: clamp(330px, 28vw, 430px); left: 4%; } }
+@media (min-width: 901px) and (max-width: 1200px) { .hero-scene .sc-office { width: 280px; } }
+@media (min-width: 901px) { .hero--home .hero-copy { margin-bottom: clamp(260px, 24vw, 340px); } }
+.sc-office::before { top: -46%; }
+.sc-office figcaption { top: -58%; }
+
+.sc-dev { position: absolute; z-index: 1; display: block; }
+.sc-scr { position: absolute; inset: 0; display: block; background: #fff center top / cover no-repeat;
+  animation: scScr 12s infinite; animation-delay: calc(var(--o) * -4s); }
+@keyframes scScr {
+  0%, 30% { background-image: url("../assets/img/scene/site-stays.webp"); }
+  33%, 63% { background-image: url("../assets/img/scene/site-students.webp"); }
+  66%, 97% { background-image: url("../assets/img/scene/site-volgo.webp"); }
+  100% { background-image: url("../assets/img/scene/site-stays.webp"); } }
+/* wall displays: black bezel, thin wall bracket shadow */
+.sc-tv { top: -40%; width: 30%; aspect-ratio: 16 / 9; border: 3px solid #111; border-radius: 3px; background: #111;
+  box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.45); }
+.sc-tv .sc-scr { inset: 0; }
+.sc-tv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255, 255, 255, 0.22), transparent 40%); pointer-events: none; }
+.sc-tv--l { left: 4%; }
+.sc-tv--r { right: 4%; }
+/* laptops facing us on the desk: screen + aluminium base */
+.sc-lap { bottom: 21%; width: 17%; aspect-ratio: 16 / 11; }
+.sc-lap .sc-scr { inset: 0 0 18% 0; border: 2px solid #1a1a1a; border-radius: 3px 3px 0 0; }
+.sc-lap i { position: absolute; left: -8%; right: -8%; bottom: 8%; height: 10%; border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #e4e6ea, #b9bcc3); box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.4); }
+.sc-lap--l { left: 25%; }
+.sc-lap--r { left: 54%; }
+@media (max-width: 900px) {
+  .sc-flow { padding-top: 26%; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-scr { animation: none; background-image: url("../assets/img/scene/site-stays.webp"); } }
+@media (min-width: 901px) { .hero--home .hero-copy { margin-bottom: clamp(225px, 20vw, 290px); } }
+
+/* Office pod moved further left (Dec 22, "move towards left"). */
+@media (min-width: 1201px) { .hero-scene .sc-office { left: 1%; } }
+@media (min-width: 901px) and (max-width: 1200px) { .hero-scene .sc-office { left: 0.5%; } }
+
+/* =========================================================
+   ONE-SCREEN HOME HERO (Dec 22, "everything must be inside,
+   user doesn't want to scroll"). On laptops and desktops the
+   home hero is exactly one screen tall (minus the 68px header),
+   and the text, office, tree and car scale with the screen
+   HEIGHT so nothing spills below the fold.
+   ========================================================= */
+@media (min-width: 901px) {
+  .hero--home { height: calc(100vh - 69px); height: calc(100svh - 69px); min-height: 520px;
+    padding: clamp(14px, 3vh, 36px) 0 0; box-sizing: border-box; }
+  .hero--home > .container, .hero--home .hero-grid { height: 100%; }
+  .hero--home .hero-grid { align-items: stretch; }
+  .hero--home .hero-copy { align-self: start; margin-bottom: 0; padding: clamp(14px, 2.4vh, 28px) clamp(18px, 2.2vw, 28px); }
+  .hero--home .hero h1, .hero--home h1 { font-size: clamp(1.6rem, min(3.2vw, 5.4vh), 2.75rem); }
+  .hero--home .lead { font-size: clamp(0.9rem, min(1.1vw, 1.9vh), 1.05rem); margin-bottom: clamp(10px, 2vh, 22px); }
+  .hero--home .vtree { align-self: end; margin: 0 auto; width: min(100%, 74vh); }
+  .hero-scene .sc-office { width: min(27vw, 36vh); left: 1%; bottom: 6px; }
+}
+@media (min-width: 901px) {
+  .hero--home { min-height: 480px; }
+  .hero-scene .sc-office { width: min(30vw, 44vh); }
 }
