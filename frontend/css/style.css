@@ -1810,22 +1810,25 @@ html, body { overflow-x: clip; max-width: 100%; }
    and Graphic Designers inside the open mountain space next
    to the .sc-office scene.
    ========================================================= */
+.sc-office {
+  display: none !important;
+}
 .sc-team-rotator {
   position: absolute;
-  left: clamp(290px, 28vw, 410px);
-  bottom: 24px;
-  z-index: 4;
-  width: clamp(190px, 16vw, 245px);
+  left: clamp(24px, 3vw, 48px);
+  bottom: 20px;
+  z-index: 6;
+  width: clamp(240px, 24vw, 340px);
   aspect-ratio: 16 / 10;
   margin: 0;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
   pointer-events: auto;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.24);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.28);
 }
 .sc-team-rotator a {
   position: absolute;
@@ -1834,7 +1837,7 @@ html, body { overflow-x: clip; max-width: 100%; }
   text-decoration: none;
   color: #111;
   opacity: 0;
-  animation: teamRotate 16s infinite;
+  animation: teamRotate 20s ease-in-out infinite;
   animation-delay: calc(var(--t) * 4s);
 }
 .sc-team-rotator img {
@@ -1845,22 +1848,22 @@ html, body { overflow-x: clip; max-width: 100%; }
 }
 .sc-team-rotator span {
   position: absolute;
-  left: 8px;
-  bottom: 8px;
+  left: 10px;
+  bottom: 10px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 7px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
-  font: 700 0.72rem/1 var(--font);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  font: 700 0.78rem/1 var(--font);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
 @keyframes teamRotate {
-  0% { opacity: 0; transform: scale(1.03); pointer-events: none; }
-  4%, 24% { opacity: 1; transform: scale(1); pointer-events: auto; }
-  28%, 100% { opacity: 0; transform: scale(0.99); pointer-events: none; }
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); pointer-events: none; }
+  4%, 19% { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  23%, 100% { opacity: 0; transform: translateY(-8px) scale(0.98); pointer-events: none; }
 }
 @media (max-width: 900px) {
   .sc-team-rotator {
