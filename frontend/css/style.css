@@ -1915,3 +1915,32 @@ html, body { overflow-x: clip; max-width: 100%; }
 @media (max-width: 560px) {
   .teams-grid { grid-template-columns: 1fr; }
 }
+
+/* Team category filter tabs */
+.team-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.team-filter {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: 600 0.84rem/1 var(--font);
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.team-filter:hover {
+  border-color: var(--yellow);
+  transform: translateY(-1px);
+}
+.team-filter.is-active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #111;
+  box-shadow: 0 6px 16px -6px rgba(255, 200, 0, 0.7);
+}
