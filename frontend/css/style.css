@@ -1437,8 +1437,9 @@ html, body { overflow-x: clip; max-width: 100%; }
 .hero-live-cards {
   position: absolute;
   top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 20px;
+  left: auto;
+  transform: none;
   z-index: 6;
   display: flex;
   gap: 10px;
