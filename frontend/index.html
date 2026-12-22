@@ -324,7 +324,7 @@
               <li style="--i:1"><span class="ok"></span>Lead pipelines<small>live</small></li>
             </ul>
           </a>
-          <a class="ui-card team-ui reveal" data-cat="ops" data-tilt href="/construction-project-management/project-management/">
+          <a class="ui-card team-ui reveal" data-cat="ops tech" data-tilt href="/construction-project-management/project-management/">
             <div class="ui-head"><span class="ui-title">Project Management</span><span class="ui-sub">delivery</span></div>
             <div class="team-ui-media"><img src="/assets/img/scene/team-pm.jpg" alt="Project management team" loading="lazy"></div>
             <ul class="ui-log">
@@ -438,7 +438,8 @@
               var f = btn.dataset.filter;
               btns.forEach(function(b){ b.classList.toggle('is-active', b === btn); });
               cards.forEach(function(c){
-                c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+                var cats = (c.dataset.cat || '').split(/\s+/);
+                c.style.display = (f === 'all' || cats.indexOf(f) !== -1) ? '' : 'none';
               });
             });
           });
