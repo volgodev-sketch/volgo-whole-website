@@ -422,6 +422,15 @@ input[type="file"]::file-selector-button { background: var(--bg-alt); color: var
   .grid-5 { grid-template-columns: repeat(2, 1fr); }
   .grid-5 > *, .grid-5 > :nth-child(-n+2) { grid-column: auto; }
 }
+@media (min-width: 901px) {
+  .hero--home .hero-grid {
+    position: static;
+  }
+  .hero-live-cards {
+    top: 16px;
+    right: 16px;
+  }
+}
 @media (max-width: 900px) {
   .menu-toggle { display: inline-flex; flex-direction: column; gap: 4px; padding: 11px 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
   .menu-toggle span { width: 18px; height: 2px; background: var(--ink); transition: transform 0.3s, opacity 0.3s; }
@@ -584,6 +593,15 @@ input[type="file"]::file-selector-button { background: var(--bg-alt); color: var
 @keyframes photoIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 @keyframes kenBurns { from { transform: scale(1.12); } to { transform: scale(1); } }
 @keyframes chipUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (min-width: 901px) {
+  .hero--home .hero-grid {
+    position: static;
+  }
+  .hero-live-cards {
+    top: 16px;
+    right: 16px;
+  }
+}
 @media (max-width: 900px) { .aud-photo { order: -1; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -639,6 +657,15 @@ input[type="file"]::file-selector-button { background: var(--bg-alt); color: var
 }
 @keyframes bokehFloat { 0%, 100% { transform: translateY(0); opacity: 0.7; } 50% { transform: translateY(-14px); opacity: 1; } }
 
+@media (min-width: 901px) {
+  .hero--home .hero-grid {
+    position: static;
+  }
+  .hero-live-cards {
+    top: 16px;
+    right: 16px;
+  }
+}
 @media (max-width: 900px) { .nature-sun { left: 50%; top: 62%; } .nature-rays { left: 50%; top: 62%; } }
 @media (prefers-reduced-motion: reduce) { .nature * { animation: none !important; } .drift { display: none; } }
 
@@ -895,6 +922,15 @@ input[type="file"]::file-selector-button { background: var(--bg-alt); color: var
 @keyframes vsZoom { from { opacity: 0; transform: scale(0.85) rotate(-20deg); } to { opacity: 1; transform: none; } }
 @keyframes vsSpin { to { transform: rotate(360deg); } }
 
+@media (min-width: 901px) {
+  .hero--home .hero-grid {
+    position: static;
+  }
+  .hero-live-cards {
+    top: 16px;
+    right: 16px;
+  }
+}
 @media (max-width: 900px) {
   .vs { grid-template-columns: 1fr; }
   .vs-list { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: 4px; }
@@ -1242,6 +1278,15 @@ html, body { background: linear-gradient(180deg, #ffffff 0%, #fffdf8 40%, #fdf9e
 .partner span { position: relative; z-index: 3; font-weight: 800; font-size: clamp(15px, 1.4vw, 19px); letter-spacing: -0.02em; color: #000; }
 .partner:hover { --glass-bg: rgba(255, 255, 255, 0.8); box-shadow: inset 0 1px 0 #fff, 0 0 0 2px rgba(255, 200, 0, 0.55), 0 20px 40px -22px rgba(40, 30, 0, 0.4); }
 @keyframes partnerFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (min-width: 901px) {
+  .hero--home .hero-grid {
+    position: static;
+  }
+  .hero-live-cards {
+    top: 16px;
+    right: 16px;
+  }
+}
 @media (max-width: 900px) { .partner-row { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 480px) { .partner-row { grid-template-columns: repeat(2, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .partner, .hero-copy::after, .vt-sign::after, .hero-panel::after, .partner::after { animation: none; } }
@@ -1417,6 +1462,15 @@ html, body { background: linear-gradient(180deg, #ffffff 0%, #fffdf8 40%, #fdf9e
    2. Nothing may ever scroll the page sideways.
    ========================================================= */
 html, body { overflow-x: clip; max-width: 100%; }
+@media (min-width: 901px) {
+  .hero--home .hero-grid {
+    position: static;
+  }
+  .hero-live-cards {
+    top: 16px;
+    right: 16px;
+  }
+}
 @media (max-width: 900px) {
   .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fff; }
   .menu { visibility: hidden; height: calc(100dvh - 68px); top: 68px; z-index: 200;
@@ -1499,6 +1553,15 @@ html, body { overflow-x: clip; max-width: 100%; }
   padding: 2px 7px;
   border-radius: 999px;
   white-space: nowrap;
+}
+@media (min-width: 901px) {
+  .hero--home .hero-grid {
+    position: static;
+  }
+  .hero-live-cards {
+    top: 16px;
+    right: 16px;
+  }
 }
 @media (max-width: 900px) {
   .hero--home .hero-copy {
