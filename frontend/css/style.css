@@ -2216,6 +2216,7 @@ html, body { overflow-x: clip; max-width: 100%; }
 .sc-pod--g .sc-pod-room::after, .sc-pod--r .sc-pod-room::after { border-radius: 0; }
 .sc-pod--g .sc-pod-room, .sc-pod--r .sc-pod-room { left: -4.3%; right: -4.3%; top: -2%; }
 
+/* =========================================================
    Teams showcase (matches Technology page .ui-card motion)
    ========================================================= */
 .teams-grid {
