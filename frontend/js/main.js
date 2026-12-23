@@ -488,3 +488,213 @@ function setupWhyCards() {
   new IntersectionObserver(function (e) { e[0].isIntersecting ? play() : clearInterval(timer); }, { threshold: 0.4 }).observe(list);
 }
 setupWhyCards();
+
+/* ---------------------------------------------------------
+   Hero car stop point. The car should wait in the free gap
+   between the team photos and the VolGO sign. That gap moves
+   with the screen size, so we measure it and hand the result
+   to the CSS animation as --car-stop.
+   --------------------------------------------------------- */
+function setupCarStop() {
+  var car = document.querySelector(".hero-scene .sc-car");
+  var sign = document.querySelector(".hero--home .vt-sign");
+  if (!car || !sign) return;
+  function measure() {
+    // the ground pod counts only when it stands left of the sign
+    var crew = document.querySelector(".hero-scene .sc-pod--g:not([hidden])");
+    if (!crew || crew.getBoundingClientRect().left > sign.getBoundingClientRect().left) crew = document.querySelector(".hero-scene .sc-office");
+    var left = 0;
+    if (crew && crew.offsetParent !== null) left = crew.getBoundingClientRect().right;
+    var right = sign.getBoundingClientRect().left;
+    var carW = car.getBoundingClientRect().width;
+    var tagW = (car.querySelector(".sc-tag--car") || car).getBoundingClientRect().width;
+    var need = Math.max(carW, tagW);
+    var stop;
+    if (right - left >= need + 16) {
+      stop = left + (right - left - carW) / 2;           // gap left of the sign
+    } else {
+      // no room there: park right of the sign, before the counsellor photo
+      var r0 = sign.getBoundingClientRect().right;
+      var couns = document.querySelector(".hero-scene .sc-biz--couns");
+      var r1 = couns && couns.offsetParent !== null ? couns.getBoundingClientRect().left : window.innerWidth;
+      stop = r1 - r0 >= need + 16 ? r0 + (r1 - r0 - carW) / 2 : right - carW - 12;
+    }
+    car.style.setProperty("--car-stop", Math.round(stop) + "px");
+  }
+  measure();
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", function () { setTimeout(measure, 50); });
+}
+setupCarStop();
+
+/* ---------------------------------------------------------
+   Team wall: place the team photos in the free space between
+   the hero text panel and the tree, sized so two rows fit.
+   --------------------------------------------------------- */
+function setupTeams() {
+  var wall = document.querySelector(".hero-scene .sc-teams");
+  var scene = document.querySelector(".hero-scene");
+  var office = document.querySelector(".hero-scene .sc-office");
+  var copy = document.querySelector(".hero--home .hero-copy");
+  var sign = document.querySelector(".hero--home .vt-sign");
+  if (!wall || !scene || !office || !copy || !sign) return;
+  var slides = wall.querySelectorAll(".sc-team"), dots = wall.querySelector(".sc-dots"), k = 0;
+  // one dot per team
+  slides.forEach(function () { dots.appendChild(document.createElement("i")); });
+  function show(i) {
+    slides.forEach(function (el, j) { el.classList.toggle("is-on", j === i); });
+    dots.querySelectorAll("i").forEach(function (d, j) { d.classList.toggle("is-on", j === i); });
+  }
+  show(0);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(function () { k = (k + 1) % slides.length; show(k); }, 3500);
+  }
+  // size the frame to the free ground between the office and the VolGO sign
+  function place() {
+    if (window.innerWidth <= 900) return;
+    var s = scene.getBoundingClientRect(), o = office.getBoundingClientRect(),
+        c = copy.getBoundingClientRect(), g = sign.getBoundingClientRect();
+    var left = o.right - s.left + 20, right = g.left - s.left - 20;
+    var top = c.bottom - s.top + 24, bottom = s.height - 26;
+    // keep clear of the tree's branch pills that hang down into this area
+    document.querySelectorAll(".hero--home .vt-tag").forEach(function (p) {
+      var r = p.getBoundingClientRect();
+      if (r.bottom - s.top > top && r.left - s.left > left) right = Math.min(right, r.left - s.left - 16);
+    });
+    var h = Math.min(bottom - top, (right - left) / 1.6, 260);
+    if (h < 70) { wall.hidden = true; return; }
+    wall.hidden = false;
+    var w = h * 1.6;
+    wall.style.left = (left + (right - left - w) / 2) + "px";
+    wall.style.top = "auto"; wall.style.bottom = "26px";
+    wall.style.setProperty("--tile-h", Math.floor(h) + "px");
+  }
+  place();
+  window.addEventListener("resize", place);
+  window.addEventListener("load", place);
+}
+setupTeams();
+
+/* ---------------------------------------------------------
+   Extra office pods: one in the free strip left of the hero
+   text, one right of the tree. Each is shown only if the gap
+   is wide enough, and sized to fit it.
+   --------------------------------------------------------- */
+function setupPods() {
+  var scene = document.querySelector(".hero-scene");
+  var copy = document.querySelector(".hero--home .hero-copy");
+  var tree = document.querySelector(".hero--home .vtree");
+  var office = document.querySelector(".hero-scene .sc-office");
+  var sign = document.querySelector(".hero--home .vt-sign");
+  var podL = document.querySelector(".sc-pod--l"), podR = document.querySelector(".sc-pod--r"), podG = document.querySelector(".sc-pod--g");
+  if (!scene || !copy || !tree || !office || !podL || !podR || !podG) return;
+  var RATIO = 10 / 16, TOTAL_H = 1.8;   // pod height incl. glass wall + label ~ 1.55 x room height
+  // edge: "left"/"right" pushes the pod flush to that side, otherwise it is centred
+  function fit(pod, left, right, top, bottom, maxW, edge, ground) {
+    var w = Math.min(right - left - 24, (bottom - top) / (RATIO * TOTAL_H), maxW || 300);
+    if (w < 150) { pod.hidden = true; return false; }
+    pod.hidden = false;
+    pod.style.setProperty("--pod-w", Math.floor(w) + "px");
+    var x = left + (right - left - w) / 2;
+    if (edge === "right") x = right - w - 4;
+    if (edge === "left") x = left + 4;
+    pod.style.left = x + "px";
+    var h = w * RATIO;
+    pod.style.top = (top + (bottom - top - h * TOTAL_H) / 2 + h * 0.8) + "px";
+    if (ground) {
+      // stand the pod on the grass: its floor lines up with the office pod's floor
+      var gap = office.getBoundingClientRect().bottom - pod.getBoundingClientRect().bottom;
+      pod.style.top = (parseFloat(pod.style.top) + gap) + "px";
+    }
+    return true;
+  }
+  // Stand a pod in the bottom-right corner at the office pod's size
+  // (Karthick: "match with this size"), on the same grass line, flush to the edge.
+  // On smaller screens it shrinks only as much as needed to keep the VolGO
+  // sign and the branch pills visible.
+  function cornerFit(pod, s) {
+    // Mirror of the office pod: same width, same height from its label to the
+    // floor, flush to the right edge. Label + TV sit on the right-hand side
+    // (the office has its label on the left), so they clear the tree pills.
+    var o = office.getBoundingClientRect(), floor = o.bottom - s.top;
+    var cap = office.querySelector("figcaption");
+    var total = floor - ((cap ? cap.getBoundingClientRect().top : o.top - o.height * 0.6) - s.top);
+    var blocks = [];
+    document.querySelectorAll(".hero--home .vt-tag, .hero--home .vt-sign").forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      blocks.push({ l: r.left - s.left - 10, r: r.right - s.left + 10, t: r.top - s.top - 8, b: r.bottom - s.top + 8 });
+    });
+    function hits(x1, y1, x2, y2) { return blocks.some(function (q) { return x1 < q.r && x2 > q.l && y1 < q.b && y2 > q.t; }); }
+    for (var k = 1.3; k >= 0.55; k -= 0.03) {
+      var w = o.width * k, T = floor - total * k, h = total * k / 1.5, L = s.width - w - 18;
+      // label + TV block (right part of the top), and the photo room
+      var bad = hits(L + w * 0.45, T, L + w, floor - h) || hits(L, floor - h * 1.46, L + w * 0.45, floor - h) || hits(L, floor - h, L + w, floor);
+      if (!bad) {
+        pod.hidden = false;
+        pod.style.setProperty("--pod-w", Math.round(w) + "px");
+        pod.style.height = Math.round(h) + "px";
+        pod.style.left = L + "px";
+        pod.style.top = (floor - h) + "px";
+        return true;
+      }
+    }
+    pod.hidden = true; pod.style.height = ""; return false;
+  }
+  function place() {
+    if (window.innerWidth <= 900) return;
+    var s = scene.getBoundingClientRect(), c = copy.getBoundingClientRect(), o = office.getBoundingClientRect();
+    // Karthick: no pod beside the text panel. One pod with all 7 teams
+    // stands in the bottom-right corner at the office pod's size.
+    podL.hidden = true; podR.hidden = true;
+    // 24/7 support badge: centred in the free strip left of the text panel
+    var sup = document.querySelector(".hero-scene .sc-support");
+    if (sup) {
+      sup.hidden = false; sup.classList.remove("is-compact");
+      var stripW = c.left - s.left, bw = sup.offsetWidth, bh = sup.offsetHeight;
+      var top0 = c.top - s.top, bot0 = o.top - s.top - o.height * 0.7;
+      if (stripW >= bw + 24 && bot0 - top0 >= bh + 16) {
+        sup.style.left = Math.round((stripW - bw) / 2) + "px";
+        sup.style.top = Math.round(top0 + (bot0 - top0 - bh) / 2) + "px";
+      } else {
+        // no side strip: sit just under the text panel, above the office label
+        var cap = office.querySelector("figcaption");
+        var capT = (cap ? cap.getBoundingClientRect().top : o.top) - s.top, gapT = c.bottom - s.top;
+        sup.classList.add("is-compact"); bh = sup.offsetHeight;
+        if (capT - gapT >= bh + 10) {
+          sup.style.left = Math.round(c.left - s.left) + "px";
+          sup.style.top = Math.round(gapT + (capT - gapT - bh) / 2) + "px";
+        } else sup.hidden = true;
+      }
+    }
+    var g = sign.getBoundingClientRect(), gl = g.right - s.left + 14, gr = s.width, gt = c.bottom - s.top;
+    document.querySelectorAll(".hero--home .vt-tag").forEach(function (p) {
+      var r = p.getBoundingClientRect(); if (r.right - s.left > gl) gt = Math.max(gt, r.bottom - s.top + 8);
+    });
+    if (!cornerFit(podG, s)) {
+      // still no room (small laptops): use the grass between the office and the sign
+      var ll = o.right - s.left + 14, lr = g.left - s.left - 14;
+      document.querySelectorAll(".hero--home .vt-tag").forEach(function (p) {
+        var r = p.getBoundingClientRect(); if (r.left - s.left > ll && r.bottom - s.top > c.bottom - s.top) lr = Math.min(lr, r.left - s.left - 12);
+      });
+      podG.style.height = "";
+      fit(podG, ll, lr, c.bottom - s.top + 12, s.height - 10, 300, null, true);
+    }
+  }
+  place();
+  window.addEventListener("resize", place);
+  window.addEventListener("load", place);
+  // crossfade the photos + labels inside every pod
+  document.querySelectorAll(".sc-pod").forEach(function (pod, n) {
+    var shots = pod.querySelectorAll(".sc-pod-shot"), labels = pod.querySelectorAll(".sc-pod-label b"), tvs = pod.querySelectorAll(".sc-pod-tvimg"), k = 0;
+    function show(i) {
+      shots.forEach(function (el, j) { el.classList.toggle("is-on", j === i); });
+      labels.forEach(function (el, j) { el.classList.toggle("is-on", j === i); });
+      tvs.forEach(function (el, j) { el.classList.toggle("is-on", j === i); });
+    }
+    show(0);
+    if (shots.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTimeout(function () { setInterval(function () { k = (k + 1) % shots.length; show(k); }, 3600); }, n * 1200);
+    }
+  });
+}
+setupPods();

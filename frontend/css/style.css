@@ -461,7 +461,6 @@ input[type="file"]::file-selector-button { background: var(--bg-alt); color: var
 .tagline { font: 600 clamp(1.2rem, 2vw, 1.5rem)/1.3 var(--font); color: var(--ink); letter-spacing: -0.02em; margin: 4px 0 0; }
 .ui-rows--icons .ui-row { grid-template-columns: 40px 1fr; }
 .card-more { margin-top: 12px; font-size: 0.88rem; }
-.card .card-more { margin-top: 10px; }
 
 /* ==========================================================================
    (Was blue-white; now leaf-green tints, see the nature block at the end.)
@@ -1744,225 +1743,475 @@ html, body { overflow-x: clip; max-width: 100%; }
 }
 
 /* =========================================================
-   Hero separate team character cards (Hospitality, Operations,
-   Farming, Graphic Designers) in a responsive glassy grid.
+   MORE BUSINESSES AROUND THE TREE (Dec 23). Real-photo cut-outs:
+   a site engineer (Construction & PM) on the grass left of the
+   tree, a farmer right of the tree, and a container ship sailing
+   on a distant bay in front of the mountains (Import & export).
+   Each has a glass tag. Sizes follow the screen height so the
+   hero still fits one screen.
    ========================================================= */
-.sc-teams-section {
-  padding: 28px 0 12px;
+.sc-biz { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.sc-biz img { display: block; height: auto; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.22)); }
+.sc-tag--biz { margin-bottom: 6px; padding: 5px 11px; text-align: center; display: block; opacity: 0; animation: scBizTag 0.6s var(--ease) both; }
+.sc-tag--biz::before { content: "●"; color: #ffc800; margin-right: 4px; font-size: 0.7rem; }
+.sc-tag--biz b { display: inline; }
+.sc-tag--biz small { display: block; }
+@keyframes scBizTag { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes scBizIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.sc-biz--eng, .sc-biz--farm { bottom: 4px; animation: scBizIn 0.8s var(--ease) both; }
+.sc-biz--eng { left: 29%; animation-delay: 1.8s; }
+.sc-biz--eng .sc-tag--biz { animation-delay: 2.3s; }
+.sc-biz--farm { right: 4.5%; animation-delay: 2.1s; }
+.sc-biz--farm .sc-tag--biz { animation-delay: 2.6s; }
+.sc-biz--eng img { height: 19vh; width: auto; max-height: 190px; min-height: 96px; }
+.sc-biz--farm img { height: 19vh; width: auto; max-height: 190px; min-height: 96px; }
+/* the engineer looks around the site now and then */
+.sc-biz--eng img { transform-origin: 50% 100%; animation: scLook 7s ease-in-out infinite 3s; }
+@keyframes scLook { 0%, 70%, 100% { transform: none; } 78%, 92% { transform: rotate(-1.2deg); } }
+/* farmer shifts the basket gently */
+.sc-biz--farm img { transform-origin: 50% 100%; animation: scLook 6s ease-in-out infinite 3.5s reverse; }
+
+/* ship on a distant bay, bobbing and sailing slowly */
+.sc-biz--ship { left: 35%; bottom: 23%; z-index: 0; }
+.sc-biz--ship img { width: min(14vw, 24vh); position: relative; z-index: 1; animation: scBob 5s ease-in-out infinite, scSail 40s linear infinite alternate; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.18)); }
+.sc-sea { position: absolute; left: -60%; right: -60%; bottom: -14%; height: 46%; z-index: 0; border-radius: 50%;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 6px), linear-gradient(180deg, #a9c4d8, #7fa3bf);
+  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent); mask: radial-gradient(closest-side, #000 55%, transparent);
+  animation: scWaves 6s linear infinite; background-size: 100% 12px, 100% 100%; }
+.sc-biz--ship .sc-tag--biz { animation-delay: 2.9s; position: relative; z-index: 2; }
+@keyframes scBob { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -2px; rotate: 0.6deg; } }
+@keyframes scSail { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes scWaves { from { background-position: 0 0, 0 0; } to { background-position: 0 12px, 0 0; } }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .sc-biz--eng { left: 27%; }
+  .sc-biz--ship { left: 30%; bottom: 30%; }
+  .sc-tag--biz small { display: none; }
 }
-.sc-teams {
-  position: relative;
-  z-index: 6;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+@media (max-width: 900px) { .sc-biz { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sc-biz, .sc-biz img, .sc-sea, .sc-tag--biz { animation: none !important; opacity: 1; } }
+/* bay a little clearer; farmer tag moves beside him on narrower screens
+   so it never covers the tree's "Education & Trade" pill */
+.sc-sea { left: -45%; right: -45%; bottom: -22%; height: 62%;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0 1px, transparent 1px 6px), linear-gradient(180deg, #9dbdd4, #6f97b6);
+  -webkit-mask: radial-gradient(closest-side, #000 62%, transparent); mask: radial-gradient(closest-side, #000 62%, transparent); }
+@media (min-width: 901px) and (max-width: 1600px) {
+  .sc-biz--farm { right: 1%; }
+  .sc-biz--farm .sc-tag--biz { position: absolute; right: calc(100% - 14px); bottom: 2px; margin: 0; white-space: nowrap; }
+  .sc-biz--farm .sc-tag--biz small { display: none; }
 }
-.sc-team-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: 14px;
-  overflow: hidden;
-  text-decoration: none;
-  color: #111;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.48));
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    0 12px 28px -10px rgba(0, 0, 0, 0.18);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+@media (min-width: 901px) and (max-width: 1200px) { .sc-biz--eng { left: 31%; } .sc-biz--farm { right: 0.3%; } }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .sc-biz--ship { left: 34%; bottom: 36%; }
+  .sc-biz--farm .sc-tag--biz { right: -4px; bottom: 2px; }
 }
-.sc-team-card:hover {
-  transform: translateY(-4px);
-  border-color: #FFC800;
-  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.26);
-}
-.sc-team-card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
-.sc-team-card > span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  font: 700 0.84rem/1.2 var(--font);
-}
-@media (max-width: 900px) {
-  .sc-teams {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-top: 16px;
-    padding-bottom: 28px;
-  }
-}
-@media (max-width: 480px) {
-  .sc-teams {
-    grid-template-columns: 1fr;
-  }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .sc-biz--ship { left: 35%; bottom: 29%; }
+  .sc-biz--farm { right: 1%; }
+  .sc-biz--farm .sc-tag--biz { display: none; }
 }
 
 /* =========================================================
-   Hero team rotator: cycles Hospitality, Operations, Farming,
-   and Graphic Designers inside the open mountain space next
-   to the .sc-office scene.
+   SPINNING WHEELS (Dec 23, "car tire not running"). The two
+   wheels are cut from the car photo (wheel-r/f.webp) and laid
+   exactly over it. They turn in step with the drive: rolling
+   while the car moves, still while it waits under the tree.
    ========================================================= */
-.sc-team-rotator {
-  position: absolute;
-  left: clamp(290px, 28vw, 410px);
-  bottom: 24px;
-  z-index: 4;
-  width: clamp(190px, 16vw, 245px);
-  aspect-ratio: 16 / 10;
-  margin: 0;
-  border-radius: 14px;
-  overflow: hidden;
-  pointer-events: auto;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.24);
-}
-.sc-team-rotator a {
-  position: absolute;
-  inset: 0;
-  display: block;
-  text-decoration: none;
-  color: #111;
-  opacity: 0;
-  animation: teamRotate 16s infinite;
-  animation-delay: calc(var(--t) * 4s);
-}
-.sc-team-rotator img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.sc-team-rotator span {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(10px);
-  font: 700 0.72rem/1 var(--font);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-}
-@keyframes teamRotate {
-  0% { opacity: 0; transform: scale(1.03); pointer-events: none; }
-  4%, 24% { opacity: 1; transform: scale(1); pointer-events: auto; }
-  28%, 100% { opacity: 0; transform: scale(0.99); pointer-events: none; }
-}
+.sc-car { position: absolute; }
+.sc-wheel { position: absolute; height: auto; aspect-ratio: 1; animation: scWheel 18s ease-in-out infinite; will-change: transform; }
+.sc-wheel--r { left: 12.11%; top: 58.81%; width: 15.78%; }
+.sc-wheel--f { left: 74.44%; top: 58.52%; width: 16.22%; }
+@keyframes scWheel {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(6840deg); }
+  60% { transform: rotate(6840deg); }
+  100% { transform: rotate(10800deg); } }
 @media (max-width: 900px) {
-  .sc-team-rotator {
-    display: none;
-  }
+  .sc-wheel { animation-name: scWheelM; }
+  @keyframes scWheelM { 0% { transform: rotate(0deg); } 30% { transform: rotate(3600deg); } 62% { transform: rotate(3600deg); } 100% { transform: rotate(8640deg); } }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sc-team-rotator a { animation: none; }
-  .sc-team-rotator a:first-child { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .sc-wheel { animation: none; } }
+.sc-car > img.sc-wheel { filter: none; }
+.sc-car > img.sc-wheel--r { width: 15.78%; }
+.sc-car > img.sc-wheel--f { width: 16.22%; }
+
+/* =========================================================
+   TEAMS ROW v2 (Dec 23). Next to the office: Project management
+   pair at their screen, the site engineer, and a graphic designer
+   at his pen tablet (one flex row that starts right after the
+   office pod). Right of the tree: a student counsellor with a
+   student. Mid-distance: the ship on its bay, and a farm field
+   with workers planting (replaces the single farmer).
+   ========================================================= */
+.sc-crew { position: absolute; bottom: 4px; left: calc(1% + min(30vw, 44vh) + 1.2vw); display: flex; align-items: flex-end; gap: 0.9vw; z-index: 1; }
+.sc-crew .sc-biz { position: static; }
+.sc-biz--pm img, .sc-biz--des img, .sc-biz--couns img { height: 15vh; width: auto; min-height: 84px; max-height: 150px; }
+.sc-biz--eng img { height: 17vh; max-height: 170px; min-height: 92px; }
+.sc-biz--pm { animation: scBizIn 0.8s var(--ease) 1.7s both; }
+.sc-biz--des { animation: scBizIn 0.8s var(--ease) 2s both; }
+.sc-biz--couns { position: absolute; right: 1.5%; bottom: 4px; left: auto; animation: scBizIn 0.8s var(--ease) 2.2s both; }
+.sc-tag--biz small { font-size: 0.66rem; }
+.sc-crew .sc-tag--biz, .sc-biz--couns .sc-tag--biz { padding: 4px 10px; }
+.sc-crew .sc-tag--biz b, .sc-biz--couns .sc-tag--biz b { font-size: 0.72rem; }
+/* designer's pen hand: tiny working nod */
+.sc-biz--des img { transform-origin: 30% 100%; animation: scLook 5s ease-in-out infinite 2.5s; }
+.sc-biz--pm img, .sc-biz--couns img { animation: none; }
+
+/* distant layer: ship and farm field share the land in front of the mountains */
+.sc-biz--ship { left: 23%; bottom: 25%; }
+.sc-biz--farm { left: 38%; right: auto; bottom: 21%; z-index: 0; animation: scBizIn 0.8s var(--ease) 2.4s both; }
+.sc-biz--farm img { width: min(13vw, 23vh); height: auto; max-height: none; min-height: 0; animation: none;
+  -webkit-mask: radial-gradient(farthest-side, #000 70%, transparent); mask: radial-gradient(farthest-side, #000 70%, transparent); filter: none; }
+.sc-biz--farm .sc-tag--biz { position: static; display: block; }
+.sc-biz--farm .sc-tag--biz small { display: block; }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .sc-biz--couns { display: none; }
+  .sc-biz--ship { left: 25%; bottom: 31%; }
+  .sc-biz--farm { left: 40%; bottom: 27%; }
+  .sc-crew .sc-tag--biz b { font-size: 0.66rem; }
+  .sc-biz--farm .sc-tag--biz small { display: none; }
+}
+/* work sites row: sits just above the teams row, between the office and the tree */
+.sc-sites { position: absolute; left: calc(1% + min(30vw, 44vh) + 1.2vw); right: 47%; bottom: calc(clamp(84px, 15vh, 150px) + 34px);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 0.8vw; z-index: 0; }
+.sc-sites .sc-biz { position: static; left: auto; right: auto; bottom: auto; }
+.sc-site img { width: min(9.5vw, 16vh); height: auto; filter: none; animation: none;
+  -webkit-mask: radial-gradient(farthest-side, #000 68%, transparent); mask: radial-gradient(farthest-side, #000 68%, transparent); }
+.sc-site.sc-biz--ship img { -webkit-mask: none; mask: none; width: min(10vw, 17vh); animation: scBob 5s ease-in-out infinite, scSail 40s linear infinite alternate; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.18)); }
+.sc-sites .sc-tag--biz { padding: 3px 9px; margin-bottom: 3px; }
+.sc-sites .sc-tag--biz b { font-size: 0.68rem; }
+.sc-site--build { animation: scBizIn 0.8s var(--ease) 2.2s both; }
+.sc-site--farm { animation: scBizIn 0.8s var(--ease) 2.6s both; }
+@media (min-width: 901px) and (max-width: 1200px) { .sc-sites { right: 44%; } .sc-sites .sc-tag--biz b { font-size: 0.6rem; } }
+/* sites row v2: bigger pictures, own sea, clear of the teams row */
+.sc-sites { bottom: calc(clamp(84px, 15vh, 150px) + 34px); right: auto; width: calc(52% - (1% + min(30vw, 44vh) + 1.2vw)); }
+.sc-site img { width: min(13vw, 19vh); }
+.sc-site.sc-biz--ship { position: relative; }
+.sc-site.sc-biz--ship img { width: min(13vw, 19vh); }
+.sc-site.sc-biz--ship .sc-sea { left: -12%; right: -12%; bottom: -16%; height: 58%; }
+.sc-crew { z-index: 0; }
+.sc-car { z-index: 2; }
+.sc-sites { bottom: calc(clamp(84px, 15vh, 150px) + 46px); }
+.sc-site img, .sc-site.sc-biz--ship img { width: min(14vw, 21vh); }
+.sc-sites { z-index: 0; }
+.sc-crew { z-index: 1; }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .sc-crew { gap: 0.4vw; }
+  .sc-biz--pm img, .sc-biz--des img { height: 12vh; min-height: 70px; }
+  .sc-biz--eng img { height: 13vh; min-height: 76px; }
+  .sc-site img, .sc-site.sc-biz--ship img { width: 8.6vw; }
+  .sc-sites { width: calc(50% - (1% + min(30vw, 44vh) + 1.2vw)); bottom: calc(max(70px, 12vh) + 44px); }
+  .sc-tag--biz b { font-size: 0.58rem !important; }
+}
+/* small laptops (901-1200px): too little room for both rows, keep the sites only */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .sc-crew { display: none; }
+  .sc-sites { bottom: 70px; }
+  .sc-site img, .sc-site.sc-biz--ship img { width: 9.5vw; }
+}
+@media (min-width: 901px) and (max-width: 1200px) { .sc-sites { bottom: 112px; } }
+@media (min-width: 901px) and (max-width: 1320px) { .sc-biz--couns { display: none; } }
+
+/* =========================================================
+   TEAMS WITH THEIR OWN WORKPLACE (Dec 23, "make background based
+   on their work"). Each team photo now keeps a real background:
+   PM in their office, the engineer on his building site, the
+   designer in a studio, the counsellor on a university campus.
+   Shown as rounded photos with a glass rim; the tag sits on top.
+   ========================================================= */
+.sc-biz--pm img, .sc-biz--eng img, .sc-biz--des img, .sc-biz--couns img {
+  height: 15vh; min-height: 84px; max-height: 150px; width: auto; border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.45); filter: none; animation: none; }
+.sc-crew { bottom: 8px; gap: 0.8vw; }
+.sc-biz--couns { bottom: 8px; }
+.sc-sites { justify-content: flex-start; gap: 2vw; }
+/* gentle "live" zoom inside each photo frame */
+.sc-crew .sc-biz, .sc-biz--couns { overflow: visible; }
+@media (min-width: 901px) and (max-width: 1200px) { .sc-sites { justify-content: flex-start; } }
+/* the car now waits in the gap between the team photos and the VolGO sign,
+   and drives BEHIND the team photos (they stand nearer to us) */
+.sc-car { z-index: 0; }
+.sc-crew, .sc-biz--couns { z-index: 1; }
+@media (min-width: 1201px) {
+  @keyframes scCar { 0% { transform: translateX(-20vw); } 35% { transform: translateX(61vw); } 60% { transform: translateX(61vw); } 100% { transform: translateX(110vw); } }
+}
+@media (min-width: 901px) { .sc-tag--car small { display: none; } .sc-tag--car { padding: 4px 10px; } }
+@media (min-width: 1201px) and (max-width: 1599px) {
+  @keyframes scCar { 0% { transform: translateX(-20vw); } 35% { transform: translateX(63.5vw); } 60% { transform: translateX(63.5vw); } 100% { transform: translateX(110vw); } }
+}
+@media (min-width: 1600px) {
+  @keyframes scCar { 0% { transform: translateX(-20vw); } 35% { transform: translateX(59vw); } 60% { transform: translateX(59vw); } 100% { transform: translateX(110vw); } }
 }
 
 /* =========================================================
-   Teams showcase (matches Technology page .ui-card motion)
+   OVERLAP FIXES (Dec 23). The car's waiting spot is measured
+   by JS (--car-stop); team photos scale with both width and
+   height; the sites row sits a little higher; the right-hand
+   tree pills stay on screen up to 1320px.
    ========================================================= */
-.teams-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
+@media (min-width: 1201px) {
+  @keyframes scCar { 0% { transform: translateX(-20vw); } 35% { transform: translateX(var(--car-stop, 60vw)); } 60% { transform: translateX(var(--car-stop, 60vw)); } 100% { transform: translateX(110vw); } }
 }
-.team-ui {
-  text-decoration: none;
-  color: inherit;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transition: transform 0.28s var(--ease), border-color 0.25s ease, box-shadow 0.28s ease;
+.sc-biz--pm img, .sc-biz--eng img, .sc-biz--des img, .sc-biz--couns img { height: min(15vh, 7.6vw); }
+.sc-sites { bottom: calc(clamp(84px, min(15vh, 7.6vw), 150px) + 56px); }
+@media (min-width: 1201px) and (max-width: 1320px) { .vt-tag:nth-child(3), .vt-tag:nth-child(5) { left: min(var(--x), 68%); } }
+/* counsellor tag rests on the photo's top edge so it never meets the Education pill */
+.sc-biz--couns { display: block; }
+.sc-biz--couns .sc-tag--biz { position: absolute; left: 50%; top: 6px; margin: 0; translate: -50% 0; white-space: nowrap; z-index: 2; }
+@media (min-width: 901px) and (max-width: 1320px) { .sc-biz--couns { display: none; } }
+
+/* =========================================================
+   FILL THE EMPTY SKY (Dec 23, "so much space here, use it").
+   The tree grows to fill the right half of the hero (it was
+   capped at 580px), and the plane flies a little lower and
+   larger so the top middle isn't empty.
+   ========================================================= */
+@media (min-width: 1201px) {
+  .hero--home .vtree { max-width: none; width: min(100%, 96vh); margin-right: -4vw; }
+  .hero--home .hero-grid { grid-template-columns: 0.9fr 1.15fr; }
 }
-.team-ui:hover {
-  transform: translateY(-4px);
-  border-color: var(--yellow);
-  box-shadow: 0 22px 48px -18px rgba(16, 16, 20, 0.22);
+@media (min-width: 1201px) {
+  .hero--home .vtree { width: min(128%, 92vh); margin: 0 -14% 0 -14%; justify-self: center; }
+  .sc-plane { top: 4%; }
 }
-.team-ui-media {
-  overflow: hidden;
-  border-radius: 10px;
-  margin: 4px 6px 8px;
-  aspect-ratio: 16 / 10;
-}
-.team-ui-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.6s var(--ease);
-}
-.team-ui:hover .team-ui-media img {
-  transform: scale(1.06);
-}
-@media (max-width: 1024px) {
-  .teams-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 560px) {
-  .teams-grid { grid-template-columns: 1fr; }
+.sc-biz--pm img, .sc-biz--eng img, .sc-biz--des img, .sc-biz--couns img { height: min(15vh, 6.6vw); }
+.sc-sites { bottom: calc(clamp(84px, min(15vh, 6.6vw), 150px) + 56px); }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero--home .vtree { max-width: none; width: min(122%, 88vh); margin: 0 -11%; justify-self: center; }
 }
 
-/* Team category filter tabs */
-.team-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 24px;
+/* =========================================================
+   TEAM WALL (Dec 23). Tree back to its normal size. The team
+   photos (Hospitality, Project management, Graphic design,
+   Construction, Student counselling) now fill the empty sky
+   between the text panel and the tree, in two rows. JS
+   (setupTeams) measures the free space and sets the tile size.
+   ========================================================= */
+@media (min-width: 1201px) {
+  .hero--home .vtree { max-width: 580px; width: min(100%, 74vh); margin: 0 auto; }
+  .hero--home .hero-grid { grid-template-columns: 1.05fr 1fr; }
 }
-.team-filter {
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-  font: 600 0.84rem/1 var(--font);
-  padding: 9px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero--home .vtree { max-width: 580px; width: min(100%, 74vh); margin: 0 auto; }
 }
-.team-filter:hover {
-  border-color: var(--yellow);
-  transform: translateY(-1px);
-}
-.team-filter.is-active {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  color: #111;
-  box-shadow: 0 6px 16px -6px rgba(255, 200, 0, 0.7);
-}
-
-/* On mobile, hide the 20-card grid until the user taps a category tab */
-@media (max-width: 768px) {
-  .teams-grid {
-    display: none;
-  }
-  .teams-grid.is-open {
-    display: grid;
-  }
+.sc-teams { position: absolute; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 10px; --tile-h: 100px; }
+.sc-team { position: relative; margin: 0; height: var(--tile-h); width: calc(var(--tile-h) * 1.6); border-radius: 12px; overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.45); animation: scBizIn 0.8s var(--ease) both; }
+.sc-team:nth-child(1) { animation-delay: 1.5s; } .sc-team:nth-child(2) { animation-delay: 1.7s; } .sc-team:nth-child(3) { animation-delay: 1.9s; }
+.sc-team:nth-child(4) { animation-delay: 2.1s; } .sc-team:nth-child(5) { animation-delay: 2.3s; }
+.sc-team img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 6s ease; animation: scTeamZoom 14s ease-in-out infinite alternate; }
+@keyframes scTeamZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+.sc-team .sc-tag--biz { position: absolute; left: 6px; bottom: 6px; margin: 0; padding: 3px 9px; opacity: 1; animation: none; white-space: nowrap; }
+.sc-team .sc-tag--biz b { font-size: 0.68rem; }
+.sc-teams[hidden] { display: none; }
+@media (max-width: 900px) { .sc-teams { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sc-team, .sc-team img { animation: none; } }
+/* work sites row now sits on the ground between the office and the tree */
+.sc-sites { bottom: 10px; }
+.sc-site img, .sc-site.sc-biz--ship img { width: min(12vw, 20vh); }
+@media (min-width: 901px) and (max-width: 1200px) { .sc-sites { bottom: 60px; } }
+.sc-plane { z-index: 2; }
+@media (min-width: 901px) and (max-width: 1200px) { .sc-sites { bottom: 10px; } }
+@media (min-width: 901px) and (max-width: 1200px) {
+  @keyframes scCar { 0% { transform: translateX(-20vw); } 35% { transform: translateX(var(--car-stop, 46vw)); } 60% { transform: translateX(var(--car-stop, 46vw)); } 100% { transform: translateX(110vw); } }
 }
 
-/* Mobile: ensure the VolGO Students plane always flies ABOVE the Team reviewing box */
+/* =========================================================
+   BIG TREE IS BACK (Dec 23, "tree large size is fine").
+   The tree fills the top right again; the five team photos
+   stand in one row on the ground between the office and the
+   tree (JS setupTeams sizes them), with the ship and farm land
+   just above them.
+   ========================================================= */
+@media (min-width: 1201px) {
+  .hero--home .vtree { max-width: none; width: min(128%, 92vh); margin: 0 -14%; justify-self: center; }
+  .hero--home .hero-grid { grid-template-columns: 0.9fr 1.15fr; }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero--home .vtree { max-width: none; width: min(122%, 88vh); margin: 0 -11%; justify-self: center; }
+}
+.sc-teams { flex-wrap: nowrap; justify-content: flex-start; align-items: flex-end; }
+.sc-sites { bottom: var(--sites-bottom, 150px); }
+.sc-teams { flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 8px; }
+.sc-team .sc-tag--biz { left: 5px; bottom: 5px; padding: 2px 8px; }
+.sc-team .sc-tag--biz b { font-size: clamp(0.56rem, 0.62vw, 0.7rem); }
+.sc-team .sc-tag--biz::before { font-size: 0.6rem; }
+
+/* =========================================================
+   CALM SHOWCASE (Dec 23, "too congested"). Instead of seven
+   small photos at once, ONE larger frame on the ground between
+   the office and the tree shows one team at a time and
+   crossfades to the next every 3.5s. Dots show which one.
+   ========================================================= */
+.sc-teams--show { display: block; width: calc(var(--tile-h) * 1.6); height: var(--tile-h); }
+.sc-teams--show .sc-team { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s ease; animation: none; border-radius: 16px; border-width: 3px; }
+.sc-teams--show .sc-team.is-on { opacity: 1; }
+.sc-teams--show .sc-team img { animation: none; transform: scale(1.02); transition: transform 4s ease; }
+.sc-teams--show .sc-team.is-on img { transform: scale(1.1); }
+.sc-teams--show .sc-team .sc-tag--biz { left: 10px; bottom: 10px; padding: 5px 12px; }
+.sc-teams--show .sc-team .sc-tag--biz b { font-size: 0.8rem; }
+.sc-dots { position: absolute; left: 0; right: 0; bottom: -14px; display: flex; justify-content: center; gap: 6px; }
+.sc-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(0, 0, 0, 0.22); transition: background 0.3s, width 0.3s; }
+.sc-dots i.is-on { width: 16px; border-radius: 3px; background: #ffc800; }
+.sc-teams--show { animation: scBizIn 0.8s var(--ease) 1.5s both; }
+/* bigger VolGO Rides car (Dec 23) */
+.sc-car { width: clamp(130px, 12.5vw, 210px); }
+@media (max-width: 900px) { .sc-car { width: 124px; } }
+
+/* =========================================================
+   TEAMS AT WORK SECTION (Dec 23). The team photos moved out of
+   the hero into their own section right below it, so the hero
+   stays clean: office, tree, plane and car only.
+   ========================================================= */
+.team-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.team-card { position: relative; margin: 0; flex: 0 1 calc(25% - 11px); aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
+  background: #fff; border: 1px solid #efe7d4; box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.35); }
+.team-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+.team-card:hover img { transform: scale(1.07); }
+.team-card-label { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 700 0.8rem/1.2 var(--font); color: #000; }
+.team-card-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ffc800; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08); }
+@media (max-width: 900px) { .team-card { flex-basis: calc(50% - 7px); } }
+@media (max-width: 480px) { .team-card { flex-basis: 100%; } }
+/* car bigger again */
+.sc-car { width: clamp(160px, 15vw, 260px); }
+@media (max-width: 900px) { .sc-car { width: 140px; } }
+
+/* =========================================================
+   EXTRA OFFICE PODS (Dec 23, "add some of them here and here,
+   similar like this"). Same glass office look as the main
+   office: frosted wall with aluminium frame, a wall screen
+   showing our sites, a light floor, cut-out team, live label.
+   JS (setupPods) shows them only where there is free room:
+   left of the text panel and right of the tree.
+   ========================================================= */
+.sc-pod { position: absolute; margin: 0; z-index: 1; isolation: isolate; width: var(--pod-w, 220px); aspect-ratio: 565 / 360;
+  animation: scOfficeIn 0.8s var(--ease) 1.8s both; }
+.sc-pod[hidden] { display: none; }
+.sc-pod img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; display: block; }
+.sc-pod::before { content: ""; position: absolute; z-index: -1; left: -5%; right: -5%; top: -46%; bottom: 8%; border-radius: 6px 6px 0 0;
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgba(190, 192, 198, 0.95) 49.6% 50.4%, transparent 50.4%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(240, 242, 245, 0.6));
+  -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%);
+  border: 3px solid #c9cbd1; border-bottom: 0; box-shadow: inset 0 1px 0 #fff, 0 16px 30px -18px rgba(0, 0, 0, 0.35); }
+.sc-pod::after { content: ""; position: absolute; z-index: -1; left: -9%; right: -9%; bottom: -6px; height: 20%;
+  background: linear-gradient(180deg, #ecebe7 0%, #d9d6cf 100%); border-radius: 4px 4px 10px 10px;
+  box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.35), inset 0 1px 0 #fff; }
+.sc-pod-tv { position: absolute; z-index: 0; top: -38%; left: 50%; translate: -50% 0; width: 44%; aspect-ratio: 16 / 9;
+  border: 3px solid #111; border-radius: 3px; background: #111; box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.45); }
+.sc-pod-tv .sc-scr { inset: 0; }
+.sc-pod figcaption { position: absolute; left: 50%; top: -60%; translate: -50% 0; display: flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; }
+.sc-pod figcaption b { font: 700 0.7rem/1.2 var(--font); color: #000; }
+.sc-pod--r { animation-delay: 2.1s; }
+@media (max-width: 900px) { .sc-pod { display: none !important; } }
+
+/* =========================================================
+   ALL TEAMS IN HERO PODS (Dec 23, "add all of them here").
+   Each glass pod now shows real team photos inside its glass
+   room and crossfades between them (JS setupPodSlides):
+   left pod: design, PM, construction, hospitality;
+   right pod: counselling, import & export, farm land.
+   Where the side gaps don't exist (smaller laptops), one pod
+   with all seven teams stands on the ground (sc-pod--g).
+   Phones get the same seven-team pod under the office.
+   ========================================================= */
+.sc-pod { aspect-ratio: 16 / 10; }
+.sc-pod-room { position: absolute; inset: 4% 3% 12% 3%; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
+.sc-pod-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s ease, transform 4s ease; transform: scale(1.02); }
+.sc-pod-shot.is-on { opacity: 1; transform: scale(1.08); }
+.sc-pod::before { top: -40%; }
+.sc-pod-tv { top: -33%; width: 36%; }
+.sc-pod figcaption { top: -54%; }
+.sc-pod-label { display: grid; }
+.sc-pod-label b { grid-area: 1 / 1; opacity: 0; transition: opacity 0.6s ease; }
+.sc-pod-label b.is-on { opacity: 1; }
+/* phones and tablets: the seven-team pod sits under the office */
+.sc-pod--m { display: none; }
 @media (max-width: 900px) {
-  .sc-plane {
-    top: auto !important;
-    bottom: 495px !important;
-    z-index: 5;
-  }
-  .sc-office {
-    z-index: 3;
-  }
+  .sc-pod--m { display: block !important; position: relative; width: min(380px, 92%); margin: 34% auto 18px; animation: none; }
+  .sc-pod--m figcaption b { font-size: 0.68rem; }
 }
+@media (max-width: 900px) { .sc-pod--m { margin-top: 46%; } }
+@media (max-width: 900px) {
+  .sc-pod--m { width: min(300px, 80%); margin-top: calc(min(300px, 80vw) * 0.44); }
+  .sc-flow { padding-top: min(26%, 130px); }
+}
+/* pod wall TV shows the current team's own work (Dec 23) */
+.sc-pod-tv { overflow: hidden; }
+.sc-pod-tvimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+.sc-pod-tvimg.is-on { opacity: 1; }
+/* right pod mirrors the office pod exactly (Dec 23): same glass wall + label height */
+.sc-pod--r::before, .sc-pod--g::before { top: -46%; }
+.sc-pod--r figcaption, .sc-pod--g figcaption { top: -58%; }
+.sc-pod--r .sc-pod-room, .sc-pod--g .sc-pod-room { inset: 3% 2% 10% 2%; }
+/* corner pod TV: smaller and higher on the glass wall, with a gap above the photo (Dec 23) */
+.sc-pod--g .sc-pod-tv, .sc-pod--r .sc-pod-tv { top: -43%; width: 30%; }
+/* 24/7 support badge in the free strip left of the hero text (Dec 23) */
+.sc-support { position: absolute; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 12px;
+  border-radius: 18px; background: rgba(255, 255, 255, 0.62); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.3); animation: scSupport 4s ease-in-out infinite; }
+.sc-support[hidden] { display: none; }
+.sc-support-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #FFC800; box-shadow: 0 0 0 0 rgba(255, 200, 0, 0.6); animation: scRing 2.4s ease-out infinite; }
+.sc-support b { display: block; font: 800 1.35rem/1.1 var(--font); color: #000; }
+.sc-support small { display: flex; align-items: center; gap: 6px; margin-top: 3px; font: 600 0.78rem/1.25 var(--font); color: #000; }
+@keyframes scSupport { 50% { transform: translateY(-6px); } }
+@keyframes scRing { 70% { box-shadow: 0 0 0 12px rgba(255, 200, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 200, 0, 0); } }
+@media (max-width: 900px) { .sc-support { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sc-support, .sc-support-ic { animation: none; } }
+.sc-support.is-compact { padding: 7px 14px 7px 7px; gap: 9px; border-radius: 14px; animation: none; }
+.sc-support.is-compact .sc-support-ic { width: 32px; height: 32px; }
+.sc-support.is-compact .sc-support-ic svg { width: 17px; height: 17px; }
+.sc-support.is-compact b { font-size: 1rem; }
+.sc-support.is-compact small { font-size: 0.7rem; margin-top: 1px; }
+/* corner pod: bigger photo + bigger TV (Dec 23) */
+.sc-pod--g .sc-pod-room, .sc-pod--r .sc-pod-room { inset: 2% 1.5% 8% 1.5%; }
+.sc-pod--g .sc-pod-tv, .sc-pod--r .sc-pod-tv { top: -41%; width: 42%; border-width: 4px; }
+/* phones: the plane flies ABOVE the office "team reviewing" pod (Dec 23) */
+@media (max-width: 900px) {
+  .sc-plane--flow { top: 4px; bottom: auto; }
+  .sc-flow { padding-top: calc(min(26%, 130px) + 48px); padding-bottom: 12px; }
+}
+/* corner pod tidy-up (Dec 23, client feedback): TV fully above the photo with a clear gap,
+   label above the TV, photo framed evenly inside the glass */
+.sc-pod--g .sc-pod-room, .sc-pod--r .sc-pod-room { inset: 6% 3% 10% 3%; border-radius: 10px; }
+.sc-pod--g .sc-pod-tv, .sc-pod--r .sc-pod-tv { top: -43%; width: 33%; border-width: 3px; z-index: 1; }
+.sc-pod--g figcaption, .sc-pod--r figcaption { top: -62%; }
+.sc-pod--g::before, .sc-pod--r::before { top: -48%; }
+/* desktop: Education & Trade pill a little higher on its branch so the team pod can be bigger (Dec 23) */
+@media (min-width: 901px) { .hero--home .vt-tag[href="/education-trade/"] { --y: 46% !important; --x: 80% !important; } }
+/* corner pod: bigger TV above the photo (Dec 23); label switches without ghosting */
+.sc-pod--g .sc-pod-tv, .sc-pod--r .sc-pod-tv { top: -57%; width: 46%; border-width: 4px; border-radius: 6px; }
+.sc-pod--g figcaption, .sc-pod--r figcaption { top: -75%; }
+.sc-pod--g::before, .sc-pod--r::before { top: -62%; }
+.sc-pod-label b { transition: none; }
+.sc-pod-label b.is-on { transition: opacity 0.5s ease; }
+/* corner pod: photo fills the glass room (Dec 23) */
+.sc-pod--g .sc-pod-room, .sc-pod--r .sc-pod-room { inset: 3% 2% 9% 2%; }
+.sc-pod--g .sc-pod-shot.is-on, .sc-pod--r .sc-pod-shot.is-on { transform: scale(1.03); }
+/* corner pod mirrors the office pod: label and TV on the right side (Dec 23) */
+.sc-pod--g figcaption, .sc-pod--r figcaption { left: auto; right: 6%; translate: 0 0; }
+.sc-pod--g .sc-pod-tv, .sc-pod--r .sc-pod-tv { left: auto; right: 8%; translate: 0 0; width: 40%; top: -60%; }
+.sc-pod--g::before, .sc-pod--r::before { top: -66%; }
+.sc-pod--g figcaption, .sc-pod--r figcaption { top: -78%; }
+/* corner pod: photo takes a bigger share, TV + label tighter above it (Dec 23) */
+.sc-pod--g .sc-pod-room, .sc-pod--r .sc-pod-room { inset: 2% 1.5% 8% 1.5%; }
+.sc-pod--g .sc-pod-tv, .sc-pod--r .sc-pod-tv { top: -41%; width: 31%; }
+.sc-pod--g::before, .sc-pod--r::before { top: -46%; }
+.sc-pod--g figcaption, .sc-pod--r figcaption { top: -55%; }
+/* corner pod: photo ends above the floor slab, no overlap (Dec 23) */
+.sc-pod--g::after, .sc-pod--r::after { height: 11%; bottom: -4px; }
+.sc-pod--g .sc-pod-room, .sc-pod--r .sc-pod-room { bottom: 11%; }
+/* corner pod: picture sits INSIDE the pod - the floor slab and a front glass pane are in front of it (Dec 23) */
+.sc-pod--g .sc-pod-room, .sc-pod--r .sc-pod-room { z-index: 1; bottom: 5%; }
+.sc-pod--g::after, .sc-pod--r::after { z-index: 2; height: 13%; bottom: -4px; }
+.sc-pod--g .sc-pod-room::after, .sc-pod--r .sc-pod-room::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 32%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.12) 78%, rgba(255,255,255,0.22) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55); border-radius: inherit; }
+/* office label: one name at a time, no ghost overlap while switching (Dec 23) */
+@keyframes scLabelSwap { 0% { opacity: 0; } 4% { opacity: 1; } 30% { opacity: 1; } 32%, 100% { opacity: 0; } }
+.sc-office-label b { animation-name: scLabelSwap; }
+/* corner pod: square-cornered photo that fills the glass room edge to edge and runs behind the floor slab (Dec 23) */
+.sc-pod--g .sc-pod-room, .sc-pod--r .sc-pod-room { inset: 1% 1% 4% 1%; border-radius: 0; }
+.sc-pod--g .sc-pod-room::after, .sc-pod--r .sc-pod-room::after { border-radius: 0; }
+.sc-pod--g .sc-pod-room, .sc-pod--r .sc-pod-room { left: -4.3%; right: -4.3%; top: -2%; }
