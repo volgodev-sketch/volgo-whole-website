@@ -79,3 +79,18 @@ others, add the official logo file there and set it in PARTNERS in build.py.
   suitcase rolls in, pillows drop, blanket slides, lamp on, key card, bell).
 - No green leaf pattern or green boxes anywhere (hero landscapes stay).
 - About: "VolGO at a glance" strip removed. Careers: photo under "Apply".
+
+## Home page video credits
+The home page clips in `assets/video/` are real footage from Pexels (free for commercial use, no attribution required; credit given as thanks):
+- home-travel.mp4: Joerg, pexels.com/video/34366246
+- home-villa.mp4: Philippe, pexels.com/video/17692982
+- home-hotel.mp4: Alex, pexels.com/video/11050698
+- home-tech.mp4: cottonbro, pexels.com/video/6804121
+- home-gaming.mp4: Atahan, pexels.com/video/30470987
+- home-interiors.mp4: Max, pexels.com/video/7533207
+To swap a clip: export 6 s, 1600x900, H.264 MP4 without sound, put it in assets/video/ and list it in SLIDES in the generator.
+- home-education.mp4: Usman, pexels.com/video/29418761
+- home-creative.mp4: Pachon, pexels.com/video/15200535
+- home-construction.mp4: ŠIBaj, pexels.com/video/6033941
+Home background music: "Calm Piano 1 (Vaporware)" by The Cynic Project (cynicmusic.com), CC0, from opengameart.org/content/calm-piano-1-vaporware. File: assets/video/home-ambience.mp3. It starts off; visitors turn it on with the Sound on button.
+- home-rides.mp4: JIUN-JE, pexels.com/video/34699554

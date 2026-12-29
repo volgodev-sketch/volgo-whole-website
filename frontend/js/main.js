@@ -323,6 +323,12 @@ function setupForms() {
 
       form.querySelectorAll("input, select, textarea").forEach((field) => {
         const errorBox = form.querySelector(`[data-error-for="${field.id}"]`);
+        // Resume upload: only allow files up to data-max-mb megabytes
+        if (field.type === "file" && field.dataset.maxMb) {
+          const file = field.files[0];
+          const tooBig = file && file.size > Number(field.dataset.maxMb) * 1024 * 1024;
+          field.setCustomValidity(tooBig ? `Please choose a file under ${field.dataset.maxMb} MB.` : "");
+        }
         const valid = field.checkValidity();
         field.classList.toggle("is-invalid", !valid);
         field.setAttribute("aria-invalid", !valid);
@@ -401,8 +407,11 @@ function setupAudienceTabs() {
     tab.tabIndex = i === 0 ? 0 : -1;
     tab.addEventListener("click", function () { select(tab); });
     tab.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      const fwd = e.key === "ArrowRight" || e.key === "ArrowDown";
+      const back = e.key === "ArrowLeft" || e.key === "ArrowUp";
+      if (!fwd && !back) return;
+      e.preventDefault();
+      const next = tabs[(i + (fwd ? 1 : tabs.length - 1)) % tabs.length];
       select(next);
       next.focus();
     });
@@ -698,3 +707,119 @@ function setupPods() {
   });
 }
 setupPods();
+
+/* ---------------------------------------------------------
+   Clients heading: "We work with ___". The word in the blank
+   changes every 2.2 seconds (colleges, owners, builders ...).
+   --------------------------------------------------------- */
+function setupRotatingWord() {
+  var words = document.querySelectorAll(".rot .rot-word");
+  if (words.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var i = 0;
+  setInterval(function () {
+    words[i].removeAttribute("data-on");
+    i = (i + 1) % words.length;
+    words[i].setAttribute("data-on", "");
+  }, 2200);
+}
+setupRotatingWord();
+
+/* ---------------------------------------------------------
+   Careers: Full-time / Part-time / Internship filter.
+   Each role row has data-type; the pressed button hides the rest.
+   --------------------------------------------------------- */
+function setupRoleFilter() {
+  var buttons = document.querySelectorAll(".chip-filter .chip-btn");
+  var roles = document.querySelectorAll("[data-roles] .role");
+  if (!buttons.length) return;
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var type = b.dataset.type;
+      buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      roles.forEach(function (r) { r.hidden = type !== "all" && r.dataset.type !== type; });
+    });
+  });
+}
+setupRoleFilter();
+
+/* ---------------------------------------------------------
+   Division bands: hovering or focusing a band opens it;
+   when the mouse is away they open one by one every 4 s.
+   --------------------------------------------------------- */
+function setupBands() {
+  var wrap = document.querySelector(".bands");
+  if (!wrap) return;
+  var bands = Array.prototype.slice.call(wrap.querySelectorAll(".band"));
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var i = 0, timer = null;
+  function open(n) {
+    i = n % bands.length;
+    bands.forEach(function (b, k) { b.classList.toggle("is-open", k === i); });
+  }
+  function play() { clearInterval(timer); if (!still) timer = setInterval(function () { open(i + 1); }, 4000); }
+  bands.forEach(function (b, k) {
+    b.addEventListener("mouseenter", function () { clearInterval(timer); open(k); });
+    b.addEventListener("focus", function () { clearInterval(timer); open(k); });
+  });
+  wrap.addEventListener("mouseleave", play);
+  new IntersectionObserver(function (e) { e[0].isIntersecting ? play() : clearInterval(timer); }, { threshold: 0.3 }).observe(wrap);
+}
+setupBands();
+
+/* ---------------------------------------------------------
+   Home stage: photos change every 6 s like a video; the bar
+   under each division name fills up while its photo shows.
+   --------------------------------------------------------- */
+function setupStage() {
+  var slides = document.querySelectorAll(".stage-slide");
+  var cards = document.querySelectorAll(".stage-card");
+  var dots = document.querySelectorAll(".stage-dot");
+  var num = document.querySelector(".stage-num");
+  if (!slides.length) return;
+  var i = 0, timer;
+  // Sound button: browsers only allow sound after a click, so it starts off
+  var soundOn = false;
+  var soundBtn = document.querySelector(".stage-sound");
+  if (soundBtn) soundBtn.addEventListener("click", function () {
+    soundOn = !soundOn;
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    soundBtn.setAttribute("aria-label", soundOn ? "Turn sound off" : "Turn sound on");
+    soundBtn.querySelector(".stage-sound-label").textContent = soundOn ? "Sound off" : "Sound on";
+    // One calm corporate background track (piano and soft pads) plays under all the clips
+    var audio = document.querySelector(".stage-audio");
+    if (audio) { if (soundOn) { audio.volume = 0.5; audio.play(); } else audio.pause(); }
+  });
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) {
+      s.classList.toggle("is-on", k === i);
+      // Video slides: play only the visible clip, from the start
+      if (s.tagName === "VIDEO") {
+        if (k === i) { s.currentTime = 0; var p = s.play(); if (p && p.catch) p.catch(function () {}); }
+        else s.pause();
+      }
+    });
+    // Start loading the next clip early so it is ready when it fades in
+    var nextSlide = slides[(i + 1) % slides.length];
+    if (nextSlide && nextSlide.tagName === "VIDEO" && nextSlide.preload !== "auto") { nextSlide.preload = "auto"; nextSlide.load(); }
+    cards.forEach(function (c, k) {
+      var on = k === i;
+      c.classList.toggle("is-on", on);
+      c.setAttribute("aria-hidden", on ? "false" : "true");
+      var link = c.querySelector("a");
+      if (link) link.tabIndex = on ? 0 : -1;
+    });
+    dots.forEach(function (d, k) { d.classList.toggle("is-on", k === i); });
+    if (num) num.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
+  }
+  function play() {
+    clearInterval(timer);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(function () { show(i + 1); }, 6000);
+  }
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); play(); }); });
+  var prev = document.querySelector(".stage-prev"), next = document.querySelector(".stage-next");
+  if (prev) prev.addEventListener("click", function () { show(i - 1); play(); });
+  if (next) next.addEventListener("click", function () { show(i + 1); play(); });
+  play();
+}
+setupStage();
