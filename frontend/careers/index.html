@@ -173,7 +173,7 @@
           <p>Choose a team, attach your resume and the team lead will get back to you. Students and freshers are welcome: pick Internship.</p>
         </div>
         <!-- TODO: set action="" to your form backend -->
-        <form class="form reveal reveal-right" action="#" method="post" enctype="multipart/form-data" data-validate data-event="apply_job" novalidate>
+        <form class="form reveal reveal-right" action="/api/send-email" method="post" enctype="multipart/form-data" data-validate data-event="apply_job" novalidate>
           <div class="form-row">
             <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><p class="field-error" data-error-for="name"></p></div>
             <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="field-error" data-error-for="email"></p></div>

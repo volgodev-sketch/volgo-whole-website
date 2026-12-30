@@ -141,7 +141,7 @@
         <div class="split" style="align-items:start">
           <!-- Simple contact form: no reason picker; the message says what they need.
                TODO: set action="" to your form backend -->
-          <form class="form reveal reveal-left" action="#" method="post" data-validate data-event="contact_message" novalidate>
+          <form class="form reveal reveal-left" action="/api/send-email" method="post" data-validate data-event="contact_message" novalidate>
             <div class="form-row">
               <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><p class="field-error" data-error-for="name"></p></div>
               <div><label for="company">Company <span class="opt">(optional)</span></label><input id="company" name="company" autocomplete="organization"></div>
