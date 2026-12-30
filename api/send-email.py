@@ -3,6 +3,7 @@ import html
 import json
 import mimetypes
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -68,14 +69,8 @@ class handler(BaseHTTPRequestHandler):
                         body_bytes = body_bytes[:-2]
 
                     if 'filename="' in header_txt:
-                        fname = ""
-                        for seg in header_txt.split(";"):
-                            seg = seg.strip()
-                            if seg.startswith("filename="):
-                                fname = seg.split("=", 1)[1].strip().strip('"')
-                                break
-                        # Remove any trailing newline/quote artifacts
-                        fname = fname.splitlines()[0].strip()
+                        m_fn = re.search(r'filename="([^"]+)"', header_txt)
+                        fname = m_fn.group(1).strip() if m_fn else ""
                         if fname and body_bytes:
                             att_type = mimetypes.guess_type(fname)[0] or "application/octet-stream"
                             attachments.append({
@@ -86,15 +81,10 @@ class handler(BaseHTTPRequestHandler):
                             fields["attachment"] = fname
                         continue
 
-                    name = None
-                    for seg in header_txt.split(";"):
-                        seg = seg.strip()
-                        if seg.startswith("name="):
-                            name = seg.split("=", 1)[1].strip().strip('"')
-                            break
-                    if name:
+                    m_name = re.search(r'name="([^"]+)"', header_txt)
+                    if m_name:
                         val = body_bytes.decode("utf-8", errors="replace").strip()
-                        fields[name] = val
+                        fields[m_name.group(1)] = val
 
         subject_name = fields.get("name") or fields.get("student_name") or "Website Visitor"
         subject_tag = fields.get("reason") or fields.get("role") or fields.get("level") or "Enquiry"
