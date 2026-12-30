@@ -341,6 +341,26 @@ function setupForms() {
         return;
       }
 
+      // Prevent duplicate submissions with the same name and email
+      const nameVal = (form.querySelector('[name="name"], [name="student_name"]')?.value || "").trim().toLowerCase();
+      const emailInput = form.querySelector('[name="email"]');
+      const emailVal = (emailInput?.value || "").trim().toLowerCase();
+      const dedupeKey = `${form.dataset.event || "form"}:${nameVal}:${emailVal}`;
+      let submitted = [];
+      try {
+        submitted = JSON.parse(localStorage.getItem("volgo_submitted") || "[]");
+      } catch (e) {
+        submitted = [];
+      }
+      if (nameVal && emailVal && submitted.includes(dedupeKey)) {
+        const emailErr = form.querySelector('[data-error-for="email"]');
+        const msg = "You have already posted with this name and email.";
+        if (emailErr) emailErr.textContent = msg;
+        if (emailInput) emailInput.focus();
+        else alert(msg);
+        return;
+      }
+
       // Send to the backend only when an action URL has been set
       const action = form.getAttribute("action");
       if (action && action !== "#") {
@@ -349,6 +369,11 @@ function setupForms() {
         } catch (error) {
           console.error("Form could not be sent", error);
         }
+      }
+
+      if (nameVal && emailVal) {
+        submitted.push(dedupeKey);
+        try { localStorage.setItem("volgo_submitted", JSON.stringify(submitted)); } catch (e) {}
       }
 
       // Google Analytics 4 conversion (only runs if GA4 is installed)
