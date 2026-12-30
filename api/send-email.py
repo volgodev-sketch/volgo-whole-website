@@ -1,3 +1,4 @@
+import base64
 import html
 import json
 import os
@@ -30,6 +31,7 @@ class handler(BaseHTTPRequestHandler):
         ctype = self.headers.get("Content-Type", "")
 
         fields = {}
+        attachments = []
         if "application/json" in ctype:
             try:
                 data = json.loads(raw.decode("utf-8"))
@@ -41,7 +43,6 @@ class handler(BaseHTTPRequestHandler):
             parsed = urllib.parse.parse_qs(raw.decode("utf-8", errors="replace"), keep_blank_values=True)
             fields = {k: ", ".join(v) for k, v in parsed.items()}
         elif "multipart/form-data" in ctype:
-            # Lightweight multipart parser (extracts text fields cleanly)
             boundary = None
             for part in ctype.split(";"):
                 part = part.strip()
@@ -57,23 +58,39 @@ class handler(BaseHTTPRequestHandler):
                     if len(head_body) != 2:
                         continue
                     header_txt = head_body[0].decode("utf-8", errors="replace")
+                    body_bytes = head_body[1]
+                    if body_bytes.endswith(b"\r\n"):
+                        body_bytes = body_bytes[:-2]
+                    if body_bytes.endswith(b"--"):
+                        body_bytes = body_bytes[:-2]
+                    if body_bytes.endswith(b"\r\n"):
+                        body_bytes = body_bytes[:-2]
+
                     if 'filename="' in header_txt:
-                        # Record uploaded filename if present
+                        fname = ""
                         for seg in header_txt.split(";"):
                             seg = seg.strip()
                             if seg.startswith("filename="):
-                                fname = seg.split("=", 1)[1].strip('"')
-                                if fname:
-                                    fields["attachment"] = fname
+                                fname = seg.split("=", 1)[1].strip().strip('"')
+                                break
+                        # Remove any trailing newline/quote artifacts
+                        fname = fname.splitlines()[0].strip()
+                        if fname and body_bytes:
+                            attachments.append({
+                                "filename": fname,
+                                "content": base64.b64encode(body_bytes).decode("ascii"),
+                            })
+                            fields["attachment"] = fname
                         continue
+
                     name = None
                     for seg in header_txt.split(";"):
                         seg = seg.strip()
                         if seg.startswith("name="):
-                            name = seg.split("=", 1)[1].strip('"')
+                            name = seg.split("=", 1)[1].strip().strip('"')
                             break
                     if name:
-                        val = head_body[1].rstrip(b"\r\n--").decode("utf-8", errors="replace").strip()
+                        val = body_bytes.decode("utf-8", errors="replace").strip()
                         fields[name] = val
 
         subject_name = fields.get("name") or fields.get("student_name") or "Website Visitor"
@@ -87,16 +104,18 @@ class handler(BaseHTTPRequestHandler):
         )
         body_html = f"<h3>New Website Submission</h3>{rows or '<p>(No fields received)</p>'}"
 
-        req_data = json.dumps({
+        email_payload = {
             "from": SENDER_EMAIL,
             "to": [NOTIFY_EMAIL],
             "subject": subject,
             "html": body_html,
-        }).encode("utf-8")
+        }
+        if attachments:
+            email_payload["attachments"] = attachments
 
         req = urllib.request.Request(
             "https://api.resend.com/emails",
-            data=req_data,
+            data=json.dumps(email_payload).encode("utf-8"),
             headers={
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
@@ -106,7 +125,7 @@ class handler(BaseHTTPRequestHandler):
         )
 
         try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
+            with urllib.request.urlopen(req, timeout=20) as resp:
                 resp.read()
             self._respond(200, {"ok": True, "message": "Sent successfully."})
         except urllib.error.HTTPError as e:
