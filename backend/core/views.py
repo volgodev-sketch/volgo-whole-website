@@ -1,4 +1,6 @@
+import html
 import mimetypes
+import os
 from pathlib import Path
 
 from django.conf import settings
@@ -9,6 +11,27 @@ from django.views.decorators.http import require_POST
 from .models import AdmissionEnquiry, ContactMessage, JobApplication
 
 FRONTEND_DIR = Path(settings.FRONTEND_DIR).resolve()
+NOTIFY_EMAIL = "volgo.dev@gmail.com"
+SENDER_EMAIL = "onboarding@resend.dev"
+
+
+def _send_notification(subject, body_html):
+    """Send email notification when RESEND_API_KEY is configured."""
+    api_key = os.environ.get("RESEND_API_KEY", "").strip()
+    if not api_key:
+        return
+    try:
+        import resend
+        resend.api_key = api_key
+        resend.Emails.send({
+            "from": SENDER_EMAIL,
+            "to": NOTIFY_EMAIL,
+            "subject": subject,
+            "html": body_html,
+        })
+    except Exception:
+        # Do not break form submission if email delivery fails
+        pass
 
 
 @csrf_exempt
@@ -25,6 +48,8 @@ def apply_job(request):
     if not all([name, email, phone, team, role, built]):
         return JsonResponse({"ok": False, "error": "Please fill in all required fields."}, status=400)
 
+    portfolio = request.POST.get("portfolio", "").strip()
+    linkedin = request.POST.get("linkedin", "").strip()
     app = JobApplication.objects.create(
         name=name,
         email=email,
@@ -32,9 +57,23 @@ def apply_job(request):
         team=team,
         role=role,
         cv=request.FILES.get("cv"),
-        portfolio=request.POST.get("portfolio", "").strip(),
-        linkedin=request.POST.get("linkedin", "").strip(),
+        portfolio=portfolio,
+        linkedin=linkedin,
         built=built,
+    )
+    _send_notification(
+        f"New Job Application: {role} ({name})",
+        (
+            f"<h3>New Job Application</h3>"
+            f"<p><strong>Name:</strong> {html.escape(name)}</p>"
+            f"<p><strong>Email:</strong> {html.escape(email)}</p>"
+            f"<p><strong>Phone:</strong> {html.escape(phone)}</p>"
+            f"<p><strong>Team:</strong> {html.escape(team)}</p>"
+            f"<p><strong>Role:</strong> {html.escape(role)}</p>"
+            f"<p><strong>Drive / Portfolio Link:</strong> {html.escape(portfolio) or 'N/A'}</p>"
+            f"<p><strong>LinkedIn:</strong> {html.escape(linkedin) or 'N/A'}</p>"
+            f"<p><strong>What they built:</strong><br>{html.escape(built)}</p>"
+        ),
     )
     return JsonResponse({"ok": True, "id": app.id, "message": "Application received."})
 
@@ -51,14 +90,30 @@ def admission_enquiry(request):
     if not all([student_name, phone, email, level]):
         return JsonResponse({"ok": False, "error": "Please fill in all required fields."}, status=400)
 
+    country = request.POST.get("country", "").strip()
+    field = request.POST.get("field", "").strip()
+    message = request.POST.get("message", "").strip()
     enquiry = AdmissionEnquiry.objects.create(
         student_name=student_name,
         phone=phone,
         email=email,
         level=level,
-        country=request.POST.get("country", "").strip(),
-        field=request.POST.get("field", "").strip(),
-        message=request.POST.get("message", "").strip(),
+        country=country,
+        field=field,
+        message=message,
+    )
+    _send_notification(
+        f"New Admission Enquiry: {student_name}",
+        (
+            f"<h3>New Admission Enquiry</h3>"
+            f"<p><strong>Student:</strong> {html.escape(student_name)}</p>"
+            f"<p><strong>Phone:</strong> {html.escape(phone)}</p>"
+            f"<p><strong>Email:</strong> {html.escape(email)}</p>"
+            f"<p><strong>Level:</strong> {html.escape(level)}</p>"
+            f"<p><strong>Country:</strong> {html.escape(country) or 'N/A'}</p>"
+            f"<p><strong>Field:</strong> {html.escape(field) or 'N/A'}</p>"
+            f"<p><strong>Message:</strong><br>{html.escape(message) or 'N/A'}</p>"
+        ),
     )
     return JsonResponse({"ok": True, "id": enquiry.id, "message": "Enquiry received."})
 
@@ -82,6 +137,17 @@ def contact_message(request):
         email=email,
         reason=reason,
         message=message,
+    )
+    _send_notification(
+        f"New Contact Message: {reason} ({name})",
+        (
+            f"<h3>New Contact Message</h3>"
+            f"<p><strong>Name:</strong> {html.escape(name)}</p>"
+            f"<p><strong>Phone:</strong> {html.escape(phone)}</p>"
+            f"<p><strong>Email:</strong> {html.escape(email)}</p>"
+            f"<p><strong>Reason:</strong> {html.escape(reason)}</p>"
+            f"<p><strong>Message:</strong><br>{html.escape(message)}</p>"
+        ),
     )
     return JsonResponse({"ok": True, "id": msg.id, "message": "Message received."})
 
