@@ -2758,3 +2758,6 @@ video.stage-slide, video.stage-slide.is-on { transform: none; animation: none; }
   .stage-card p { font-size: .98rem; margin-bottom: 14px; }
   .stage-open { padding: 9px 20px; font-size: 1rem; }
 }
+
+.info-list a { text-decoration: none; color: inherit; }
+.info-list a:hover { text-decoration: underline; }
