@@ -1,6 +1,7 @@
 import base64
 import html
 import json
+import mimetypes
 import os
 import urllib.error
 import urllib.parse
@@ -76,9 +77,11 @@ class handler(BaseHTTPRequestHandler):
                         # Remove any trailing newline/quote artifacts
                         fname = fname.splitlines()[0].strip()
                         if fname and body_bytes:
+                            att_type = mimetypes.guess_type(fname)[0] or "application/octet-stream"
                             attachments.append({
                                 "filename": fname,
                                 "content": base64.b64encode(body_bytes).decode("ascii"),
+                                "content_type": att_type,
                             })
                             fields["attachment"] = fname
                         continue
