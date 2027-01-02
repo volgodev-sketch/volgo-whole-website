@@ -2768,7 +2768,9 @@ video.stage-slide, video.stage-slide.is-on { transform: none; animation: none; }
   width: auto;
   display: block;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  background: #fff;
+  padding: 3px 10px;
+  border-radius: 8px;
 }
 .site-footer .logo-img {
   height: 34px;
