@@ -2761,3 +2761,19 @@ video.stage-slide, video.stage-slide.is-on { transform: none; animation: none; }
 
 .info-list a { text-decoration: none; color: inherit; }
 .info-list a:hover { text-decoration: underline; }
+
+/* Custom VolGO image logo */
+.logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.site-footer .logo-img {
+  height: 34px;
+  mix-blend-mode: normal;
+  background: #fff;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
