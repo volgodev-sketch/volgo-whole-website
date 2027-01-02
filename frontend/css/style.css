@@ -2762,20 +2762,16 @@ video.stage-slide, video.stage-slide.is-on { transform: none; animation: none; }
 .info-list a { text-decoration: none; color: inherit; }
 .info-list a:hover { text-decoration: underline; }
 
-/* Custom VolGO image logo */
-.logo-img {
-  height: 36px;
-  width: auto;
-  display: block;
-  object-fit: contain;
-  background: #fff;
-  padding: 3px 10px;
-  border-radius: 8px;
+/* Plane icon inside yellow logo-mark */
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
 }
-.site-footer .logo-img {
-  height: 34px;
-  mix-blend-mode: normal;
-  background: #fff;
-  padding: 4px 10px;
-  border-radius: 8px;
+.logo-mark .logo-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
